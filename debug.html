@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="实时三体模拟的视角跟随调试工具。调整鼠标跟随幅度，观察同一物理系统。">
+  <title>视角跟随调试 · Siheng Zhao</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/debug.css">
+</head>
+<body>
+  <header class="debug-header">
+    <a class="debug-brand" href="index.html" aria-label="返回个人网站">sz<span>·</span></a>
+    <nav aria-label="页面导航">
+      <a href="index.html" data-zh="返回网站" data-en="Back to website">返回网站</a>
+      <button id="debugLanguage" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+  </header>
+  <main class="debug-main">
+    <div class="debug-intro">
+      <h1 data-zh="视角跟随调试" data-en="A different perspective.">视角跟随调试</h1>
+      <p data-zh="无需按键，在星空中移动鼠标。" data-en="Move your pointer through the scene. No dragging needed.">无需按键，在星空中移动鼠标。</p>
+    </div>
+
+    <figure class="debug-stage-wrap">
+      <div id="debugSpace" class="debug-space" tabindex="0" aria-label="实时三维三体模拟。鼠标移动或方向键调整视角。" aria-describedby="debugSceneHint"></div>
+      <div id="debugLoading" class="debug-loading" role="status" data-zh="正在计算这一组初态…" data-en="Preparing this initial state…">正在计算这一组初态…</div>
+      <figcaption id="debugSceneHint" data-zh="触屏轻点星空设置视角；键盘聚焦后可用方向键。" data-en="On touchscreens, tap the scene. With keyboard focus, use the arrow keys.">触屏轻点星空设置视角；键盘聚焦后可用方向键。</figcaption>
+    </figure>
+
+    <section class="debug-controls" aria-labelledby="debugControlTitle">
+      <div class="debug-range-title">
+        <label id="debugControlTitle" for="debugAmplitude" data-zh="鼠标跟随幅度" data-en="Pointer follow amplitude">鼠标跟随幅度</label>
+        <output id="debugAmplitudeValue" for="debugAmplitude">4.00×</output>
+      </div>
+      <input id="debugAmplitude" type="range" min="3" max="5" step="0.1" value="4" aria-describedby="debugRangeHelp debugAngles">
+      <div class="debug-range-limits" aria-hidden="true"><span>3.00×</span><span>5.00×</span></div>
+      <div class="debug-range-notes">
+        <p id="debugRangeHelp" data-zh="相对原首页幅度；范围 3–5 倍，默认 4 倍。" data-en="Relative to the original homepage; range 3–5×, default 4×.">相对原首页幅度；范围 3–5 倍，默认 4 倍。</p>
+        <p id="debugAngles"><span data-zh="左右" data-en="Yaw">左右</span> <strong id="debugYaw">±38.5°</strong><span class="angle-divider">/</span><span data-zh="上下角度" data-en="Pitch">上下角度</span> <strong id="debugPitch">±28.9°</strong></p>
+      </div>
+
+      <dl class="debug-readings">
+        <div><dt data-zh="模拟时间" data-en="Simulation time">模拟时间</dt><dd id="debugTime">0.00</dd></div>
+        <div><dt data-zh="总能量 E" data-en="Total energy E">总能量 E</dt><dd id="debugTotal">—</dd></div>
+        <div><dt data-zh="总势能 U" data-en="Potential energy U">总势能 U</dt><dd id="debugPotential">—</dd></div>
+        <div><dt data-zh="随机种子" data-en="Seed">随机种子</dt><dd id="debugSeed">—</dd></div>
+      </dl>
+      <div class="debug-actions">
+        <button id="debugPause" type="button" class="primary" disabled>暂停</button>
+        <button id="debugReset" type="button" disabled data-zh="重置这一组" data-en="Reset this seed">重置这一组</button>
+        <button id="debugNewSeed" type="button" disabled data-zh="随机新一组" data-en="New random seed">随机新一组</button>
+      </div>
+      <p class="debug-model" data-zh="Plummer 引力软化 ε = 0.65 / G = 1 / RK4" data-en="Plummer softening ε = 0.65 / G = 1 / RK4">Plummer 引力软化 ε = 0.65 / G = 1 / RK4</p>
+      <p class="debug-explanation" data-zh="三颗星的初始位置固定。刷新页面或“随机新一组”会改变小幅初速度；“重置这一组”恢复当前种子的初态。能量与时间均为模拟单位。" data-en="The three initial positions stay fixed. Refresh or choose “New random seed” to change the small initial velocities. Reset restores the current seed. Energy and time use simulation units.">三颗星的初始位置固定。刷新页面或“随机新一组”会改变小幅初速度；“重置这一组”恢复当前种子的初态。能量与时间均为模拟单位。</p>
+      <p id="debugReduced" class="debug-note" hidden data-zh="系统已启用“减少动态效果”，模拟默认暂停。你可以手动播放。" data-en="Reduced motion is enabled, so the simulation starts paused. You can choose Play.">系统已启用“减少动态效果”，模拟默认暂停。你可以手动播放。</p>
+      <p id="debugStatus" class="debug-status" role="status" aria-live="polite"></p>
+      <p id="debugError" class="debug-error" role="alert" hidden></p>
+    </section>
+  </main>
+  <script type="module" src="js/debug.js"></script>
+</body>
+</html>

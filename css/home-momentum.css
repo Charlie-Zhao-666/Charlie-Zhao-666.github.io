@@ -1,0 +1,14 @@
+#home .system-momentum{border-top:1px solid #354153;margin-top:12px;padding-top:10px;font-size:12px;color:var(--muted)}
+.system-momentum-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.6}
+.system-momentum-row strong{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.system-momentum-vector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0;font-size:11px;font-variant-numeric:tabular-nums}
+.system-momentum-vector output{display:block;color:#c2d3e8}
+.system-momentum small{display:block;font-size:10px;line-height:1.5;margin-top:5px}
+@media(max-width:760px){#home .system-momentum{margin-top:7px;padding-top:6px}.system-momentum-vector{margin:3px 0}.system-momentum small{display:none}}
+/* Leave real space for the orbit and its controls as diagnostics grow. */
+@media(max-width:600px){
+ body:is(.simulation-mode,.transition-mode) #home{height:max(100svh,960px)}
+ body:is(.simulation-mode,.transition-mode):not(.journey-mode) #space{position:absolute;top:282px;bottom:auto;height:200px}
+ #home .body-selector{top:496px;bottom:auto}
+ #home .system-energy canvas{height:44px}
+}

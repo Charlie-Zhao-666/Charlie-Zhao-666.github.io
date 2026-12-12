@@ -1,0 +1,92 @@
+[
+    {
+        "name":  "wowsim/__init__.py",
+        "url":  "python/wowsim/__init__.py",
+        "sha256":  "e42a7336a62052771554d15544064ffa9a88f71b06d30647a5506bfc5593feec",
+        "bytes":  49
+    },
+    {
+        "name":  "wowsim/ballistics.py",
+        "url":  "python/wowsim/ballistics.py",
+        "sha256":  "9d362eed4e9afe1c2f6d811d6906e76e552964fbe343fa5ee9b674ca1dbc349a",
+        "bytes":  27768
+    },
+    {
+        "name":  "wowsim/benchmark.py",
+        "url":  "python/wowsim/benchmark.py",
+        "sha256":  "cdbb0824e38633d694f49d732a9449452609044a6c7ffdeb1607b6dddeff27b7",
+        "bytes":  4631
+    },
+    {
+        "name":  "wowsim/control.py",
+        "url":  "python/wowsim/control.py",
+        "sha256":  "97340366d61920c8efcc9e40bc41a5ae64869883859f8eac666a6410832b036f",
+        "bytes":  10661
+    },
+    {
+        "name":  "wowsim/display.py",
+        "url":  "python/wowsim/display.py",
+        "sha256":  "41f3d4a0999281d6929c4603883919620b1d5373b60d104fe2368194d7bbc8f3",
+        "bytes":  11190
+    },
+    {
+        "name":  "wowsim/geometry.py",
+        "url":  "python/wowsim/geometry.py",
+        "sha256":  "bc9846df2915e68dad837930fdad1bebdfc30c748d1ccc0ea8c107b170b16af5",
+        "bytes":  583
+    },
+    {
+        "name":  "wowsim/intercept.py",
+        "url":  "python/wowsim/intercept.py",
+        "sha256":  "81d778f4e7cedac885a0cead5ceed61f5bedad5a9132204524147abc4b6b5ad2",
+        "bytes":  3419
+    },
+    {
+        "name":  "wowsim/motion.py",
+        "url":  "python/wowsim/motion.py",
+        "sha256":  "916c9ae4a168d68c0a6b4b4eafd4cb2cc9698e21614f3b64d35911603446b3b7",
+        "bytes":  8639
+    },
+    {
+        "name":  "wowsim/pacing.py",
+        "url":  "python/wowsim/pacing.py",
+        "sha256":  "af69f53efa890c298257b926861e84699bf2892610f9628cfda00f1ed2b3087c",
+        "bytes":  948
+    },
+    {
+        "name":  "wowsim/preview.py",
+        "url":  "python/wowsim/preview.py",
+        "sha256":  "ebc9cb7fc992a84756f5d5777ad7a7e172bb14d99d8f0574d2ffb3ebeaf093dc",
+        "bytes":  6666
+    },
+    {
+        "name":  "wowsim/shots.py",
+        "url":  "python/wowsim/shots.py",
+        "sha256":  "36fec75856e76391e334d7159ea843bee1a5a431e941eb1221bbb316b75aeeaa",
+        "bytes":  6993
+    },
+    {
+        "name":  "wowsim/sight.py",
+        "url":  "python/wowsim/sight.py",
+        "sha256":  "1099dd81d5b3857c21623de68bb193466fc50fb086eac128196c8f361deb1f20",
+        "bytes":  10993
+    },
+    {
+        "name":  "wowsim/telemetry.py",
+        "url":  "python/wowsim/telemetry.py",
+        "sha256":  "0434b18919a6e6dab52a6f675408795f422d53a7b6d3e75288b563002bd4c0a0",
+        "bytes":  26755
+    },
+    {
+        "name":  "wowsim/world.py",
+        "url":  "python/wowsim/world.py",
+        "sha256":  "9c74a905487cb3224eb868bf4c30995d16f67381be9174490251ada42afce695",
+        "bytes":  30135
+    },
+    {
+        "name":  "browser_api.py",
+        "url":  "python/browser_api.py",
+        "sha256":  "d7e793a5e1b7ce93e628e97b9acf7dd237eece449cd4a455a1e87743031c587b",
+        "bytes":  53815
+    }
+]

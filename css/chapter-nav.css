@@ -1,0 +1,31 @@
+/* Visible chapter labels, with a reserved reading gutter at narrow widths. */
+/* The photographic portrait frame ends at the journey: its reading surface
+   and background extend across the viewport, including the chapter rail. */
+body.journey-mode{background:var(--bg);--chapter-rail-right:clamp(32px,5vw,96px);--chapter-rail-width:166px;--chapter-rail-gap:24px}
+body.journey-mode .site-header,body.journey-mode .journey-fixed,body.journey-mode .journey-shade{left:0;right:0;width:100%;--pad:clamp(22px,4.2vw,72px)}
+body.journey-mode #journey{width:100%;margin-inline:0;--pad:clamp(22px,4.2vw,72px)}
+#chapterNav{right:var(--chapter-rail-right);top:50%;width:var(--chapter-rail-width);gap:2px;max-height:calc(100svh - 180px);overflow-y:auto;scrollbar-width:none;z-index:8}
+#chapterNav button{width:100%;min-height:44px;height:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px;text-align:right;padding:7px 5px;color:#aab5c6;font-size:12px;line-height:1.5;letter-spacing:0}
+#chapterNav button span{flex:1;overflow-wrap:break-word;text-shadow:0 1px 8px #03060b}
+#chapterNav button::after{flex:0 0 3px;height:7px;width:3px;background:#7f8ba0}
+#chapterNav button:hover,#chapterNav button:focus-visible{color:#f3f0e9;background:#101823e8}
+#chapterNav button.active{color:var(--gold);font-weight:600}
+#chapterNav button.active::after{height:24px}
+#journey .chapter{padding-right:max(calc(var(--pad) + 16px),calc(var(--chapter-rail-right) + var(--chapter-rail-width) + var(--chapter-rail-gap)))}
+/* Keep the rail beside the 510px reading column (which starts at 47vw),
+   rather than letting it drift to the far edge of an ultrawide display. */
+@media(min-width:1001px) and (min-height:612.246px){
+ body.journey-mode{--chapter-rail-right:max(clamp(32px,5vw,96px),calc(53vw - 510px - 64px - var(--chapter-rail-width)))}
+}
+@media(min-width:761px) and (max-width:1000px){
+ body.journey-mode{--chapter-rail-width:132px;--chapter-rail-gap:20px}
+}
+@media(max-width:760px){
+ body.journey-mode{--chapter-rail-right:16px;--chapter-rail-width:108px;--chapter-rail-gap:18px}
+ #chapterNav{max-height:calc(100svh - 220px)}
+ #chapterNav button{font-size:11px;gap:7px;min-height:44px;padding:6px 3px}
+ #journey .chapter{padding-right:calc(var(--chapter-rail-right) + var(--chapter-rail-width) + var(--chapter-rail-gap));padding-left:24px}
+ #journey .chapter h2{font-size:38px}
+ #journey .chapter .facts{flex-wrap:wrap;gap:16px}
+}
+@media(prefers-reduced-motion:reduce){#chapterNav button::after{transition:none}}

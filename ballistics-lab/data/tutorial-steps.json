@@ -1,0 +1,323 @@
+{
+  "format": "ballistics-tutorial-steps/1",
+  "storage_key": "ballistics.tutorial.v1",
+  "note": "Shared by the desktop (wowsim/tutorial.py) and the website (js/tutorial.js). Text only; every number shown in the tutorial comes from the saved recording. Keep this file byte-identical in both places. 2026-11-22: task-first order (watch a salvo, name the marks, aim, impacts, rates, then run), check questions, actions and saved evidence; fields 'play', 'question', 'action', 'evidence', 'compare' and 'web' are read by the website and ignored by the desktop.",
+  "recording_requirements": {
+    "format": "ballistics-tutorial/1",
+    "chapters": ["orientation", "setup", "prediction", "controls", "scope", "rates", "drag", "intercept", "loop", "controllers", "stats"],
+    "branches": ["hit", "miss", "fixed90", "adaptive", "moving"],
+    "missing": "A missing chapter falls back to the full recording with a visible note; a missing branch or recording is reported and never computed."
+  },
+  "disclaimer": {
+    "en": "The tutorial uses example data that the author computed and saved in advance; this device did not run this simulation. The run progress is only a teaching animation, used to save waiting time.",
+    "zh": "教程使用作者预先计算并保存的示例数据，当前设备未执行这次模拟；运行进度仅为教学动画，用于节省等待时间。"
+  },
+  "chapters": {
+    "basic": [
+      {"id": "first-shot", "title": {"en": "One salvo, start to finish", "zh": "先看一次完整齐射"}},
+      {"id": "scope", "title": {"en": "Telescope and manual fire", "zh": "望远镜与手动开炮"}},
+      {"id": "aim", "title": {"en": "Aiming ahead of a moving ship", "zh": "移动目标与提前量"}},
+      {"id": "impact", "title": {"en": "Impacts and hit rates", "zh": "落点与命中率"}},
+      {"id": "run", "title": {"en": "Your own run", "zh": "自己运行"}}
+    ],
+    "advanced": [
+      {"id": "drag", "title": {"en": "Drag and integration", "zh": "阻力与积分"}},
+      {"id": "prediction", "title": {"en": "Prediction and fallback", "zh": "预测与降级"}},
+      {"id": "intercept", "title": {"en": "Intercept roots", "zh": "拦截根与无解"}},
+      {"id": "loop", "title": {"en": "Delayed closed loop", "zh": "延迟闭环"}},
+      {"id": "controllers", "title": {"en": "Fixed 90% and adaptive", "zh": "固定90%与自适应"}},
+      {"id": "stats", "title": {"en": "Dispersion and salvo statistics", "zh": "散布与齐射统计"}}
+    ]
+  },
+  "steps": {
+    "basic": [
+      {
+        "id": "b-first-shot", "chapter": "first-shot", "target": "stage", "view": "map", "branches": ["hit"],
+        "play": {"branch": "hit", "start": 27.0, "end": 37.0, "rate": 2},
+        "title": {"en": "Watch one salvo first", "zh": "先看一次完整齐射"},
+        "text": {
+          "en": "This is a saved example, not a live run. Ship 1 sits at the origin and ship 2, the target, is about 14 km away. Press Play: one salvo leaves the guns and its nine shells land about 7.7 s later; dots are shells in flight and each × is a landing. The next steps explain what the guns aim at.",
+          "zh": "这是一段预存示例，不是实时运行。一号舰在原点，二号靶舰约在 14 公里外。按“播放录像”：一次齐射离开炮口，九发炮弹约 7.7 秒后落下；圆点是在途炮弹，每个 × 是一个落点。接下来几步说明炮口瞄的是什么。"
+        },
+        "details": {
+          "en": "The lab is an offline two-ship simulation for human–AI and AI–AI validation only; it never connects to the game. The telescope is an adjustable pinhole approximation, not the game's camera.",
+          "zh": "本实验室是离线双舰模拟，只用于人机／AI 验证，不连接游戏。望远镜是可调针孔近似，不是游戏镜头。"
+        },
+        "native": {
+          "text": {
+            "en": "This is a saved example, not a live run. Ship 1 sits at the origin and ship 2, the target, is about 14 km away. Press “saved hit branch”: one salvo leaves the guns and its nine shells land about 7.7 s later; dots are shells in flight and each × is a landing. The next steps explain what the guns aim at.",
+            "zh": "这是一段预存示例，不是实时运行。一号舰在原点，二号靶舰约在 14 公里外。按“预存命中分支”：一次齐射离开炮口，九发炮弹约 7.7 秒后落下；圆点是在途炮弹，每个 × 是一个落点。接下来几步说明炮口瞄的是什么。"
+          }
+        }
+      },
+      {
+        "id": "b-marks", "chapter": "scope", "target": "scope", "view": "scope", "branches": ["miss"], "highlight": ["target", "command", "feedback"],
+        "play": {"branch": "miss", "start": 21.0, "end": 21.0},
+        "title": {"en": "Three marks, three meanings", "zh": "三个标记，三种含义"},
+        "text": {
+          "en": "In the telescope, gold diamond: where fire control predicts the shells must go (the intercept point). White cross: the command crosshair, where your current input points. Blue ring: where the guns would land right now, given their actual position. In this saved frame the cross was dragged beside the ship and the guns have followed it. Use the buttons to light up one mark at a time.",
+          "zh": "望远镜里，金菱形：射控预测炮弹应落的位置（拦截点）。白十字：指令准星，即你当前输入指向的位置。蓝圈：按炮口实际状态，此刻开炮的名义落点。这一预存画面里，白十字被拖到了靶舰旁边，炮口已经跟了过去。用下面的按钮逐个点亮标记。"
+        },
+        "question": {
+          "prompt": {"en": "If Fire were pressed in this frame, where would the salvo land?", "zh": "如果在这一刻按“开炮”，齐射会落在哪里？"},
+          "choices": [
+            {"id": "diamond", "emphasis": "target", "text": {"en": "At the gold diamond", "zh": "金菱形处"}},
+            {"id": "cross", "emphasis": "command", "text": {"en": "At the white cross", "zh": "白十字处"}},
+            {"id": "ring", "emphasis": "feedback", "text": {"en": "At the blue ring", "zh": "蓝圈处"}}
+          ],
+          "answer": "ring",
+          "explain": {
+            "en": "A salvo always leaves from the guns' actual state, which the blue ring shows. Here the ring has caught up with the cross, so both point beside the ship, and the gold diamond on the ship is where the shells should have gone.",
+            "zh": "齐射总是按炮口实际状态发射，这正是蓝圈表示的位置。这里蓝圈已追上白十字，两者都指向靶舰旁边；靶舰上的金菱形才是炮弹本该去的位置。"
+          }
+        }
+      },
+      {
+        "id": "b-lag", "chapter": "scope", "target": "scope", "view": "scope", "branches": ["miss"],
+        "play": {"branch": "miss", "start": 19.95, "end": 21.1, "rate": 0.25},
+        "evidence": {"kind": "phases", "branch": "miss", "times": [20.0, 20.2, 20.99]},
+        "title": {"en": "Why the blue ring lags the white cross", "zh": "为什么蓝圈落后白十字"},
+        "text": {
+          "en": "Moving the white cross sends a command; the guns receive it only after the input delay, then turn and elevate at a limited rate. The blue ring shows their real aim, so it reaches the cross later. Play it slowly and read the saved phases below: sent, applied and waiting for feedback, confirmed.",
+          "zh": "移动白十字会发出一条指令；炮口要等输入延迟之后才收到，并按有限速度转向和抬升。蓝圈表示炮口的真实指向，所以会晚一些才到白十字。慢速播放，并看下面保存的阶段：已发出、已执行并等待反馈、已确认。"
+        },
+        "question": {
+          "prompt": {"en": "Why did the blue ring reach the cross almost a second after the drag?", "zh": "为什么拖动后将近一秒，蓝圈才到白十字？"},
+          "choices": [
+            {"id": "delay", "text": {"en": "The command waits for the input delay, then the guns turn at a limited rate", "zh": "指令先等输入延迟，炮口再以有限速度转动"}},
+            {"id": "ship", "text": {"en": "The target ship moved", "zh": "靶舰移动了"}},
+            {"id": "page", "text": {"en": "The page was slow to draw", "zh": "网页绘制慢了"}}
+          ],
+          "answer": "delay",
+          "explain": {
+            "en": "The target in this example is stationary, and nothing here depends on drawing speed. The saved times show a 0.2 s input delay, then the guns turning, then confirmation once they are steady.",
+            "zh": "这个示例的靶舰是静止的，这里的一切也与绘制速度无关。保存的时刻显示：先是 0.2 秒输入延迟，然后炮口转动，稳定后才确认。"
+          }
+        },
+        "native": {
+          "text": {
+            "en": "Moving the white cross sends a command; the guns receive it only after the input delay, then turn and elevate at a limited rate. The blue ring shows their real aim, so it reaches the cross later: sent, applied and waiting for feedback, confirmed. Press “saved miss branch” to watch the saved correction.",
+            "zh": "移动白十字会发出一条指令；炮口要等输入延迟之后才收到，并按有限速度转向和抬升。蓝圈表示炮口的真实指向，所以会晚一些才到白十字：已发出、已执行并等待反馈、已确认。按“预存打空分支”观看保存的修正过程。"
+          }
+        }
+      },
+      {
+        "id": "b-manual", "chapter": "scope", "target": "fire", "view": "scope", "branches": ["hit", "miss"], "action": "salvo-played", "compare": "manual",
+        "play": {"branch": "hit", "start": 27.0, "end": 37.0, "rate": 2},
+        "title": {"en": "Manual aim and Fire", "zh": "手动瞄准与开炮"},
+        "text": {
+          "en": "In manual aim, hold the left button (or a finger) in the telescope and drag the white cross; the blue ring follows. Fire, or Enter in the telescope, fires one salvo from where the guns point now, even off target. Play the two saved salvos, one aimed on the ship and one 0.05 rad (about 3°) beside it, and compare. The tutorial never fires a real shell.",
+          "zh": "手动瞄准时，在望远镜内按住左键（或手指）拖动白十字，蓝圈随之跟上。“开炮”或在望远镜内按 Enter，会按炮口当前指向发射一次齐射，即使没瞄准也会发射。播放两次预存齐射：一次瞄准靶舰，一次偏开 0.05 弧度（约 3°），对比结果。教程不会真的开炮。"
+        },
+        "details": {
+          "en": "One press fires once: held keys and repeated clicks are not turned into extra salvos. Fire is refused while reloading, paused, replaying or in this tutorial, and a refused shot is never queued for later.",
+          "zh": "按一次只发射一次：按住不放或重复事件不会变成额外齐射。装填中、暂停、回放或教程中会拒绝开炮，被拒绝的发射不会排队稍后补发。"
+        }
+      },
+      {
+        "id": "b-lead", "chapter": "aim", "target": "map", "view": "map", "branches": ["moving"], "show_solution": true,
+        "play": {"branch": "moving", "start": 2.0, "end": 13.5, "rate": 2},
+        "title": {"en": "Why the guns aim ahead", "zh": "为什么要瞄提前量"},
+        "text": {
+          "en": "Shells take seconds to arrive. In this second saved run the target crosses at a steady speed, so fire control aims at the gold diamond ahead of the ship: where it will be after the launch wait plus the flight time. Here that point stays roughly 190–380 m ahead; shells aimed at the ship itself would land behind it.",
+          "zh": "炮弹需要几秒才能飞到。在第二段预存运行里，靶舰匀速横穿，射控瞄准靶舰前方的金菱形：即“等待发射时间＋飞行时间”之后靶舰将到达的位置。这里该点大约领先靶舰 190–380 米；瞄准靶舰本身的炮弹会落在它身后。"
+        },
+        "details": {
+          "en": "Launch wait and flight time are reported separately. The prediction is fitted to observations only; it never reads the AI's future commands.",
+          "zh": "发射等待和飞行时间分开显示。预测只依据观测拟合，从不读取 AI 未来的指令。"
+        },
+        "question": {
+          "prompt": {"en": "The ship crosses at a steady 24 m/s and each shell flies about 7.8 s. Where must the guns aim?", "zh": "靶舰以 24 米/秒匀速横穿，每发炮弹飞行约 7.8 秒。炮口应该瞄哪里？"},
+          "choices": [
+            {"id": "now", "text": {"en": "At the ship as it is now", "zh": "靶舰现在的位置"}},
+            {"id": "ahead", "text": {"en": "Ahead of it along its course", "zh": "沿航向在它前方"}},
+            {"id": "behind", "text": {"en": "Behind it", "zh": "它的后方"}}
+          ],
+          "answer": "ahead",
+          "explain": {
+            "en": "In about 8 s the ship moves almost 200 m, plus whatever it moves while the guns wait to fire. That is why the gold diamond leads the ship on the map.",
+            "zh": "约 8 秒里靶舰会前进近 200 米，再加上等待发射期间移动的距离。所以海图上金菱形总在靶舰前方。"
+          }
+        },
+        "native": {
+          "text": {
+            "en": "Shells take seconds to arrive. Press “saved moving-target run”: the target crosses at a steady speed, so fire control aims at the gold diamond ahead of the ship, where it will be after the launch wait plus the flight time. Here that point stays roughly 190–380 m ahead; shells aimed at the ship itself would land behind it.",
+            "zh": "炮弹需要几秒才能飞到。按“预存移动目标运行”：靶舰匀速横穿，射控瞄准靶舰前方的金菱形，即“等待发射时间＋飞行时间”之后靶舰将到达的位置。这里该点大约领先靶舰 190–380 米；瞄准靶舰本身的炮弹会落在它身后。"
+          }
+        }
+      },
+      {
+        "id": "b-lines", "chapter": "aim", "target": "map", "view": "map", "action": "layer-toggled", "web": {"target": "layers"},
+        "play": {"branch": "moving", "start": 13.5, "end": 13.5},
+        "title": {"en": "Measured, predicted, assumed", "zh": "测量、预测与假设"},
+        "text": {
+          "en": "Thin solid line: where ship 2 has really been. Small hollow squares: its delayed observations, the only data fire control uses. Purple dashes: the prediction fitted to those observations. Green line: where the ship goes if its current throttle and rudder are held. Switch “Fire-control prediction” or “Conditional preview” off and on and see which line it controls.",
+          "zh": "细实线：二号舰真实走过的位置。小空心方块：带延迟的观测，是射控唯一使用的数据。紫色虚线：根据这些观测拟合出的预测。绿色线：保持当前油门和舵时靶舰将走的路线。把“射控预测”或“条件预览”关掉再打开，看看各自控制哪条线。"
+        },
+        "native": {
+          "text": {
+            "en": "Thin solid line: where ship 2 has really been. Small hollow squares: its delayed observations, the only data fire control uses. Purple dashes: the prediction fitted to those observations. Green line: where the ship goes if its current throttle and rudder are held. The desktop map always shows all four.",
+            "zh": "细实线：二号舰真实走过的位置。小空心方块：带延迟的观测，是射控唯一使用的数据。紫色虚线：根据这些观测拟合出的预测。绿色线：保持当前油门和舵时靶舰将走的路线。桌面版海图始终同时显示这四种。"
+          }
+        }
+      },
+      {
+        "id": "b-impact", "chapter": "impact", "target": "map", "view": "map", "branches": ["miss"], "action": "impact-selected",
+        "play": {"branch": "miss", "start": 37.0, "end": 37.0},
+        "title": {"en": "Open one landing point", "zh": "点开一个落点"},
+        "text": {
+          "en": "Each × on the sea is one shell: a bold coloured × is a hit, a thin grey × a miss. Click one to open its saved record: where it landed, its salvo's nominal aim point, launch and arrival. Dispersion is off in this example, so all nine shells of the missed salvo landed together on its nominal point, beside the ship under the white cross: click there.",
+          "zh": "海面上每个 × 是一发炮弹：粗的彩色 × 是命中，细的灰色 × 是未命中。点开一个，查看它的保存记录：落点、所属齐射的名义瞄准点、发射与到达时刻。这个示例关闭了散布，所以打空齐射的九发都落在同一个名义点上，就在靶舰旁的白十字处：点那里即可。"
+        },
+        "native": {
+          "text": {
+            "en": "Each × on the sea is one shell: a bold coloured × is a hit, a thin grey × a miss. Press “saved miss branch” to see the salvo aimed beside the ship. Dispersion is off in this example, so every shell lands on its salvo's nominal point. Per-shell records are in the exported shots.jsonl.",
+            "zh": "海面上每个 × 是一发炮弹：粗的彩色 × 是命中，细的灰色 × 是未命中。按“预存打空分支”查看瞄在靶舰旁边的那次齐射。这个示例关闭了散布，所以每发都落在齐射的名义点上。逐发记录在导出的 shots.jsonl 中。"
+          }
+        }
+      },
+      {
+        "id": "b-rates", "chapter": "impact", "target": "stats", "view": "map", "branches": ["miss", "hit"],
+        "play": {"branch": "miss", "start": 27.0, "end": 38.0, "rate": 2},
+        "evidence": {"kind": "rates", "branch": "miss", "times": [27.6, 28.95, 35.7], "final": ["hit", "miss"]},
+        "title": {"en": "Two hit rates", "zh": "两种命中率"},
+        "text": {
+          "en": "Absolute hit rate is hits over all shells fired, including shells still in flight. Relative hit rate averages each completed salvo's hits over its stationary-target expectation, one salvo one vote, and may exceed 100%. The saved values below come from the miss example just before launch, in flight and after landing.",
+          "zh": "绝对命中率是命中数除以全部发射数，包括仍在途的炮弹。相对命中率对每次已完成齐射的“命中数／静止靶期望”等权平均，可以超过100%。下面的保存值取自打空示例的发射前一刻、飞行中和落地后。"
+        },
+        "question": {
+          "prompt": {"en": "While the nine manual shells are still in flight, which rate already counts them?", "zh": "九发手动炮弹还在飞行时，哪种命中率已经把它们算进去？"},
+          "choices": [
+            {"id": "absolute", "text": {"en": "Absolute", "zh": "绝对命中率"}},
+            {"id": "relative", "text": {"en": "Relative", "zh": "相对命中率"}},
+            {"id": "neither", "text": {"en": "Neither", "zh": "都没有"}}
+          ],
+          "answer": "absolute",
+          "explain": {
+            "en": "Absolute counts every shell fired, so it fell from 100% to 27/36 = 75% at launch. Relative waits for complete salvos: it stayed at 100% until the missed salvo landed, then became the mean of 1, 1, 1 and 0 = 75%.",
+            "zh": "绝对命中率计入全部已发射炮弹，所以发射时就从 100% 降到 27/36 = 75%。相对命中率要等齐射完成：在打空齐射落地前保持 100%，落地后变为 1、1、1、0 的平均值 75%。"
+          }
+        },
+        "native": {
+          "text": {
+            "en": "Absolute hit rate is hits over all shells fired, including shells still in flight. Relative hit rate averages each completed salvo's hits over its stationary-target expectation, one salvo one vote, and may exceed 100%. Sources and model limits are in README.md.",
+            "zh": "绝对命中率是命中数除以全部发射数，包括仍在途的炮弹。相对命中率对每次已完成齐射的“命中数／静止靶期望”等权平均，可以超过100%。来源和模型限制见 README.md。"
+          }
+        }
+      },
+      {
+        "id": "b-controls", "chapter": "run", "target": "transport", "view": "map", "window": "controls",
+        "title": {"en": "Pause, speed, time cursor and driving", "zh": "暂停、倍速、时间游标与驾驶"},
+        "text": {
+          "en": "Space pauses; the speed slider runs 1–10× without changing the fixed 1/60 s physics step. Drag the time cursor to look back: every view jumps to that saved moment and the run pauses; Live returns. Ship 2 is driven by its AI or by you (throttle and rudder, or M, W/S and A/D on the map); driving the target never aims or fires the guns.",
+          "zh": "空格暂停；倍速滑条在 1–10× 之间调节，不改变固定的 1/60 秒物理步长。拖动时间游标可以回看：所有视图跳到那个已保存时刻，运行随之暂停；点“实时”返回。二号舰由 AI 或你驾驶（油门和舵，或在海图上按 M、W/S、A/D）；驾驶靶舰不会瞄准或开炮。"
+        },
+        "native": {
+          "text": {
+            "en": "Space pauses; the speed control runs 1–10× without changing the fixed 1/60 s physics step. The desktop window always shows the latest state; exported logs keep the full history for replay with --replay. Ship 2 is driven by its AI or by you (throttle and rudder, or M, W/S and A/D on the map); driving the target never aims or fires the guns.",
+            "zh": "空格暂停；倍速在 1–10× 之间调节，不改变固定的 1/60 秒物理步长。桌面窗口始终显示最新状态；导出日志保存完整历史，可用 --replay 回放。二号舰由 AI 或你驾驶（油门和舵，或在海图上按 M、W/S、A/D）；驾驶靶舰不会瞄准或开炮。"
+          }
+        }
+      },
+      {
+        "id": "b-run", "chapter": "run", "target": "run", "view": "map", "window": "setup", "demo": "run", "show_config": true,
+        "title": {"en": "Now run it yourself", "zh": "现在自己运行"},
+        "text": {
+          "en": "Choose a scenario and a seed (the seed fixes every random stream, so the same settings and inputs replay the same run), then Run. Outside the tutorial Run computes on this device; here it only plays a labelled teaching animation. Finishing the basics can load the saved example's settings into the form for you.",
+          "zh": "选择场景和 Seed（Seed 固定所有随机流，同样的设置和输入会重现同一次运行），然后运行。教程之外，“运行”会在本设备上计算；这里只播放带标注的教学动画。完成基础教程后，可以把预存示例的设置填入表单。"
+        },
+        "native": {
+          "text": {
+            "en": "Choose a scenario and a seed (the seed fixes every random stream, so the same settings and inputs replay the same run), then Run. Outside the tutorial Run computes on this device; here it only plays a labelled teaching animation.",
+            "zh": "选择场景和 Seed（Seed 固定所有随机流，同样的设置和输入会重现同一次运行），然后运行。教程之外，“运行”会在本设备上计算；这里只播放带标注的教学动画。"
+          }
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "id": "a-drag", "chapter": "drag", "target": "tab_ballistics", "view": "map", "window": "drag",
+        "title": {"en": "Drag needs numerical integration", "zh": "有阻力就要数值积分"},
+        "text": {
+          "en": "With gravity and quadratic air drag there is no closed-form trajectory, so the core integrates it with RK4 and an ISA air-density profile. A table of low-angle trajectories gives range and flight time per elevation, so a run does not integrate every shell again.",
+          "zh": "有重力和二次空气阻力时没有解析轨迹，核心用 RK4 和 ISA 空气密度数值积分。低弹道表给出每个仰角的射程和飞行时间，运行时不必为每发炮弹重新积分。"
+        },
+        "details": {
+          "en": "Physical flight time is divided by the configured time scale of 2.75 exactly once; that factor comes from a locked community reference. RK4 is this project's integrator, not a claim about the game's own solver. The table is bound to its configuration identity.",
+          "zh": "物理飞行时间只除以一次配置的时间倍率 2.75，该倍率来自锁定的社区参考。RK4 是本项目使用的积分器，不代表游戏本身的求解器。弹道表绑定其配置身份。"
+        }
+      },
+      {
+        "id": "a-predict", "chapter": "prediction", "target": "tab_prediction", "view": "map", "window": "prediction",
+        "title": {"en": "Prediction from observations", "zh": "依据观测的预测"},
+        "text": {
+          "en": "The predictor fits recent observations of the target. With too few samples it falls back to a simpler model; stale or out-of-order observations are flagged and hold fire instead of being guessed. The green preview is a conditional forecast and is kept apart from fire control.",
+          "zh": "预测器拟合靶舰最近的观测。样本不足时退回更简单的模型；过期或乱序的观测会被标出并停火，而不是猜测。绿色预览是条件预测，与射控分开。"
+        }
+      },
+      {
+        "id": "a-intercept", "chapter": "intercept", "target": "tab_prediction", "view": "map", "window": "intercept",
+        "title": {"en": "The intercept is a root", "zh": "拦截点是一个根"},
+        "text": {
+          "en": "The intercept solves F(τ) = TOF(D(τ)) − τ = 0: the flight time to where the target will be must equal the time the shell waits for. The core scans a finite grid, bisects sign changes and refines near-tangent minima. It can still miss an extreme tangent root, and reports no solution or out of range plainly.",
+          "zh": "拦截点满足 F(τ) = TOF(D(τ)) − τ = 0：飞到靶舰未来位置所需的时间，必须等于炮弹等待的时间。核心先在有限网格上扫描，再对变号区间二分，并细化近相切的极小值。极端相切根仍可能漏掉，无解或超程会如实显示。"
+        }
+      },
+      {
+        "id": "a-delay", "chapter": "loop", "target": "scope", "view": "scope", "window": "loop",
+        "title": {"en": "Measure, send, wait, match, correct", "zh": "测量、发出、等待、匹配、再修正"},
+        "text": {
+          "en": "Each round measures the range error, sends one discrete correction, waits for it to be applied and acknowledged, matches the feedback to that input, then corrects again. In the telescope the blue ring lags the white cross by this delay. The recording shows real acknowledgements, not a smoothed animation.",
+          "zh": "每一轮测量距离误差，发出一次离散修正，等待执行和确认，把反馈与这次输入配对，再继续修正。望远镜里蓝圈落后白十字的就是这段延迟。录像展示的是真实确认，不是平滑动画。"
+        }
+      },
+      {
+        "id": "a-delay-chart", "chapter": "loop", "target": "tab_loop", "view": "map", "window": "loop",
+        "title": {"en": "Error after each acknowledgement", "zh": "每次确认后的误差"},
+        "text": {
+          "en": "The closed-loop tab plots the range error over time and after each acknowledged correction, from the controller's own log. Overshoots and reversed corrections appear as they happened.",
+          "zh": "闭环页按时间绘制距离误差，并标出每次确认后的误差，数据来自控制器自己的日志。过冲和反向修正按实际发生显示。"
+        },
+        "native": {
+          "text": {
+            "en": "The desktop panel shows the input status and iteration count live; the per-acknowledgement errors are in the exported controller.jsonl, from the controller's own log. Overshoots and reversed corrections appear as they happened.",
+            "zh": "桌面面板实时显示输入状态和迭代次数；每次确认后的误差在导出的 controller.jsonl 中，来自控制器自己的日志。过冲和反向修正按实际发生记录。"
+          }
+        }
+      },
+      {
+        "id": "a-controllers", "chapter": "controllers", "target": "tab_loop", "view": "map", "window": "controllers", "branches": ["fixed90", "adaptive"],
+        "title": {"en": "Fixed 90% and adaptive correction", "zh": "固定90%与自适应修正"},
+        "text": {
+          "en": "Fixed 90% corrects nine tenths of the error through the estimated local slope. Adaptive also discounts for delay, respects a disturbance budget, limits and quantises the step, and holds inside an error band. After an overshoot it probes the slope again; once the target range is bracketed it bisects. The two buttons below replay saved runs of the same scenario with each controller.",
+          "zh": "固定90%通过估计的局部斜率修正误差的九成。自适应还按延迟打折、遵守扰动预算、限幅并量化步长，进入误差带后保持。过冲后重新探测斜率；目标距离被包围后采用二分。下面两个按钮分别回放同一场景下两种控制器的预存运行。"
+        },
+        "details": {
+          "en": "“About 10% of the error left after each round” only holds for an ideal linear, stationary case with a valid slope and no protective limits. Nonlinearity, delay and a moving target remove that guarantee. One saved pair of runs is an illustration, not a controller comparison study.",
+          "zh": "“每轮误差余量约为上一轮 10%”只适用于理想线性、固定目标、斜率有效且无保护截断的情况。非线性、延迟和移动目标不保证这一点。一组预存运行只是示意，不是控制器对比研究。"
+        }
+      },
+      {
+        "id": "a-stats", "chapter": "stats", "target": "tab_hits", "view": "map", "window": "stats",
+        "title": {"en": "Dispersion and equal-weight salvos", "zh": "散布与齐射等权"},
+        "text": {
+          "en": "Each shell lands at a point drawn from the community sigma distribution. Two salvos scoring 1 of 2 and 1 of 1 expected give a relative mean of 75%; pooling the numerators and denominators gives about 66.7%, a different statistic. Salvos in flight wait; completed salvos without a baseline are excluded and counted.",
+          "zh": "每发炮弹的落点按社区 sigma 分布抽样。两次齐射分别为期望的 1/2 和 1/1，相对均值是 75%；把分子分母合并则约为 66.7%，含义不同。在途齐射等待结算；缺基准的已完成齐射被排除并计数。"
+        },
+        "question": {
+          "prompt": {"en": "Salvo A scores 1 hit where 2 were expected; salvo B scores 1 where 1 was expected. What is the relative hit rate?", "zh": "齐射 A 期望 2 中 1，齐射 B 期望 1 中 1。相对命中率是多少？"},
+          "choices": [
+            {"id": "75", "text": {"en": "75% (mean of 50% and 100%)", "zh": "75%（50% 与 100% 的平均）"}},
+            {"id": "66", "text": {"en": "About 66.7% (2 hits over 3 expected)", "zh": "约 66.7%（2 中 / 期望 3）"}},
+            {"id": "100", "text": {"en": "100%", "zh": "100%"}}
+          ],
+          "answer": "75",
+          "explain": {
+            "en": "Relative hit rate gives each completed salvo one vote: (1/2 + 1/1) / 2 = 75%. Pooling all hits over all expectations (2/3 ≈ 66.7%) is a different statistic, shown separately as the pooled rate.",
+            "zh": "相对命中率让每次已完成齐射各占一票：(1/2 + 1/1) / 2 = 75%。把所有命中除以全部期望（2/3 ≈ 66.7%）是另一种统计量，单独显示为合并率。"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,3010 @@
+[
+  {
+    "name": "Figure-8 three-body choreography (Chenciner-Montgomery)",
+    "N": 3,
+    "seed": 1,
+    "dt": 0.001,
+    "tot_time": 6500,
+    "positions": [
+      [
+        0.97000436,
+        -0.24308753,
+        0.0
+      ],
+      [
+        -0.97000436,
+        0.24308753,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        -0.466203685,
+        -0.43236573,
+        0.0
+      ],
+      [
+        -0.466203685,
+        -0.43236573,
+        0.0
+      ],
+      [
+        0.93240737,
+        0.86473146,
+        0.0
+      ]
+    ],
+    "period": 6.32591398,
+    "source": "Moore (1993); Chenciner & Montgomery, Ann. of Math. 152 (2000) 881-902",
+    "note": null,
+    "id": "figure-eight",
+    "displayName": "Figure eight",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 6.32591398,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/figure-eight.svg",
+    "trajectory": "data/trajectories/figure-eight.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 6.32591398,
+      "positionReturnError": 4.1022160867120797e-08,
+      "normalizedPositionReturnError": 4.102216075101761e-08,
+      "velocityReturnError": 4.010250027637495e-08,
+      "maxRelativeEnergyError": 3.622705756827014e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Lagrange equilateral triangle (circular three-body orbit)",
+    "N": 3,
+    "seed": 2,
+    "dt": 0.001,
+    "tot_time": 3650,
+    "positions": [
+      [
+        0.5773502691896258,
+        0.0,
+        0.0
+      ],
+      [
+        -0.2886751345948128,
+        0.5000000000000001,
+        0.0
+      ],
+      [
+        -0.2886751345948132,
+        -0.5,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -0.8660254037844387,
+        -0.4999999999999998,
+        0.0
+      ],
+      [
+        0.8660254037844385,
+        -0.5000000000000004,
+        0.0
+      ]
+    ],
+    "period": 3.6275987284684357,
+    "source": "Lagrange (1772); angular frequency omega = sqrt(3)",
+    "note": null,
+    "id": "lagrange-triangle",
+    "displayName": "Lagrange triangle",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 3.6275987284684357,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/lagrange-triangle.svg",
+    "trajectory": "data/trajectories/lagrange-triangle.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 3.6275987284684357,
+      "positionReturnError": 1.801890820049312e-14,
+      "normalizedPositionReturnError": 3.120966450017357e-14,
+      "velocityReturnError": 2.3331555229673146e-14,
+      "maxRelativeEnergyError": 3.404683942183814e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Circular two-body orbit",
+    "N": 2,
+    "seed": 3,
+    "dt": 0.001,
+    "tot_time": 4500,
+    "positions": [
+      [
+        0.5,
+        0.0,
+        0.0
+      ],
+      [
+        -0.5,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      [
+        0.0,
+        -0.7071067811865476,
+        0.0
+      ]
+    ],
+    "period": 4.442882938158366,
+    "source": "Classical two-body; separation 1, period T approx 4.4429",
+    "note": null,
+    "id": "circular-binary",
+    "displayName": "Circular binary",
+    "masses": [
+      1.0,
+      1.0
+    ],
+    "duration": 4.442882938158366,
+    "softening": 0,
+    "category": "2-body",
+    "thumbnail": "assets/orbits/circular-binary.svg",
+    "trajectory": "data/trajectories/circular-binary.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 4.442882938158366,
+      "positionReturnError": 9.29212245502902e-15,
+      "normalizedPositionReturnError": 1.858424491005804e-14,
+      "velocityReturnError": 1.0179146870343963e-14,
+      "maxRelativeEnergyError": 3.996802888650564e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Elliptic two-body orbit (e = 0.5)",
+    "N": 2,
+    "seed": 4,
+    "dt": 0.001,
+    "tot_time": 4500,
+    "positions": [
+      [
+        0.75,
+        0.0,
+        0.0
+      ],
+      [
+        -0.75,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0,
+        0.408248290463863,
+        0.0
+      ],
+      [
+        0.0,
+        -0.408248290463863,
+        0.0
+      ]
+    ],
+    "period": 4.442882938158366,
+    "source": "Classical two-body; semi-major axis 1, apocenter start",
+    "note": null,
+    "id": "elliptic-binary",
+    "displayName": "Elliptic binary",
+    "masses": [
+      1.0,
+      1.0
+    ],
+    "duration": 4.442882938158366,
+    "softening": 0,
+    "category": "2-body",
+    "thumbnail": "assets/orbits/elliptic-binary.svg",
+    "trajectory": "data/trajectories/elliptic-binary.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 4.442882938158366,
+      "positionReturnError": 4.603924731086243e-15,
+      "normalizedPositionReturnError": 6.138566308114991e-15,
+      "velocityReturnError": 4.608678056935592e-15,
+      "maxRelativeEnergyError": 5.329070518200751e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Butterfly I (Suvakov-Dmitrasinovic I.A-2)",
+    "N": 3,
+    "seed": 5,
+    "dt": 7.793343548875e-05,
+    "tot_time": 80000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.3068934205,
+        0.125506567,
+        0.0
+      ],
+      [
+        0.3068934205,
+        0.125506567,
+        0.0
+      ],
+      [
+        -0.613786841,
+        -0.251013134,
+        0.0
+      ]
+    ],
+    "period": 6.2346748391,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013); SJTU catalogue I.A-2",
+    "note": null,
+    "id": "butterfly-i",
+    "displayName": "Butterfly I",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 6.2346748391,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/butterfly-i.svg",
+    "trajectory": "data/trajectories/butterfly-i.json",
+    "displayTrajectory": "data/trajectories/butterfly-i-display.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 6.2346748391,
+      "positionReturnError": 5.240457379094926e-10,
+      "normalizedPositionReturnError": 5.240457379094926e-10,
+      "velocityReturnError": 9.449247057130647e-10,
+      "maxRelativeEnergyError": 1.3120519605146265e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Butterfly II (Suvakov-Dmitrasinovic 2013)",
+    "N": 3,
+    "seed": 6,
+    "dt": 2.18871875e-05,
+    "tot_time": 320000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.39295,
+        0.09758,
+        0.0
+      ],
+      [
+        0.39295,
+        0.09758,
+        0.0
+      ],
+      [
+        -0.7859,
+        -0.19516,
+        0.0
+      ]
+    ],
+    "period": 7.0039,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013), Table I",
+    "note": "initial velocities known to 5 significant digits, so the loop may drift slightly before closing",
+    "id": "butterfly-ii",
+    "displayName": "Butterfly II",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 7.0039,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/butterfly-ii.svg",
+    "trajectory": "data/trajectories/butterfly-ii.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 7.0039,
+      "positionReturnError": 0.00020921874844023842,
+      "normalizedPositionReturnError": 0.00020921874844023842,
+      "velocityReturnError": 0.00032010196104822813,
+      "maxRelativeEnergyError": 2.578870642260663e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Butterfly III (Suvakov-Dmitrasinovic I.B-2)",
+    "N": 3,
+    "seed": 7,
+    "dt": 4.33347607378125e-05,
+    "tot_time": 320000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.4059155671,
+        0.230163126,
+        0.0
+      ],
+      [
+        0.4059155671,
+        0.230163126,
+        0.0
+      ],
+      [
+        -0.8118311342,
+        -0.460326252,
+        0.0
+      ]
+    ],
+    "period": 13.8671234361,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013); SJTU catalogue I.B-2",
+    "note": null,
+    "id": "butterfly-iii",
+    "displayName": "Butterfly III",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 13.8671234361,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/butterfly-iii.svg",
+    "trajectory": "data/trajectories/butterfly-iii.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 13.8671234361,
+      "positionReturnError": 2.779364440833994e-09,
+      "normalizedPositionReturnError": 2.779364440833994e-09,
+      "velocityReturnError": 4.0308395408880745e-09,
+      "maxRelativeEnergyError": 2.7460406516745064e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Moth I (Suvakov-Dmitrasinovic I.B-1)",
+    "N": 3,
+    "seed": 8,
+    "dt": 0.00018617881467875,
+    "tot_time": 80000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.4644451728,
+        0.3960600146,
+        0.0
+      ],
+      [
+        0.4644451728,
+        0.3960600146,
+        0.0
+      ],
+      [
+        -0.9288903456,
+        -0.7921200292,
+        0.0
+      ]
+    ],
+    "period": 14.8943051743,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013); SJTU catalogue I.B-1",
+    "note": null,
+    "id": "moth-i",
+    "displayName": "Moth I",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 14.8943051743,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/moth-i.svg",
+    "trajectory": "data/trajectories/moth-i.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 14.8943051743,
+      "positionReturnError": 4.591662535681202e-09,
+      "normalizedPositionReturnError": 4.591662535681202e-09,
+      "velocityReturnError": 4.311410786845995e-09,
+      "maxRelativeEnergyError": 5.5183877260750153e-11,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Moth II (Suvakov-Dmitrasinovic I.B-5)",
+    "N": 3,
+    "seed": 9,
+    "dt": 0.0003583658867525,
+    "tot_time": 80000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.4391659182,
+        0.4529676431,
+        0.0
+      ],
+      [
+        0.4391659182,
+        0.4529676431,
+        0.0
+      ],
+      [
+        -0.8783318364,
+        -0.9059352862,
+        0.0
+      ]
+    ],
+    "period": 28.6692709402,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013); SJTU catalogue I.B-5",
+    "note": null,
+    "id": "moth-ii",
+    "displayName": "Moth II",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 28.6692709402,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/moth-ii.svg",
+    "trajectory": "data/trajectories/moth-ii.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 28.6692709402,
+      "positionReturnError": 1.1220657402404169e-08,
+      "normalizedPositionReturnError": 1.1220657402404169e-08,
+      "velocityReturnError": 1.2719897522643576e-08,
+      "maxRelativeEnergyError": 7.027610518439445e-11,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Moth III (Suvakov-Dmitrasinovic I.B-6)",
+    "N": 3,
+    "seed": 10,
+    "dt": 4.0373806774374996e-05,
+    "tot_time": 640000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.3834435199,
+        0.3773636946,
+        0.0
+      ],
+      [
+        0.3834435199,
+        0.3773636946,
+        0.0
+      ],
+      [
+        -0.7668870398,
+        -0.7547273892,
+        0.0
+      ]
+    ],
+    "period": 25.8392363356,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013); SJTU catalogue I.B-6",
+    "note": "640000 steps, the integration takes a few minutes",
+    "id": "moth-iii",
+    "displayName": "Moth III",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 25.8392363356,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/moth-iii.svg",
+    "trajectory": "data/trajectories/moth-iii.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 25.8392363356,
+      "positionReturnError": 6.245879219212941e-09,
+      "normalizedPositionReturnError": 6.245879219212941e-09,
+      "velocityReturnError": 7.880317134083127e-09,
+      "maxRelativeEnergyError": 3.3838406182714247e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Goggles (Suvakov-Dmitrasinovic I.B-3)",
+    "N": 3,
+    "seed": 11,
+    "dt": 0.00013081061907,
+    "tot_time": 80000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0833000718,
+        0.1278892555,
+        0.0
+      ],
+      [
+        0.0833000718,
+        0.1278892555,
+        0.0
+      ],
+      [
+        -0.1666001436,
+        -0.255778511,
+        0.0
+      ]
+    ],
+    "period": 10.4648495256,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013); SJTU catalogue I.B-3",
+    "note": null,
+    "id": "goggles",
+    "displayName": "Goggles",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 10.4648495256,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/goggles.svg",
+    "trajectory": "data/trajectories/goggles.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 10.4648495256,
+      "positionReturnError": 9.98728783083175e-10,
+      "normalizedPositionReturnError": 9.98728783083175e-10,
+      "velocityReturnError": 1.90798600726931e-09,
+      "maxRelativeEnergyError": 1.6444457705472917e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Dragonfly (Suvakov-Dmitrasinovic I.B-4)",
+    "N": 3,
+    "seed": 12,
+    "dt": 3.3238027180625e-05,
+    "tot_time": 640000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0805842255,
+        0.5888360898,
+        0.0
+      ],
+      [
+        0.0805842255,
+        0.5888360898,
+        0.0
+      ],
+      [
+        -0.161168451,
+        -1.1776721796,
+        0.0
+      ]
+    ],
+    "period": 21.2723373956,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013); SJTU catalogue I.B-4",
+    "note": "640000 steps, the integration takes a few minutes",
+    "id": "dragonfly",
+    "displayName": "Dragonfly",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 21.2723373956,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/dragonfly.svg",
+    "trajectory": "data/trajectories/dragonfly.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 21.2723373956,
+      "positionReturnError": 4.382663677153579e-09,
+      "normalizedPositionReturnError": 4.382663677153579e-09,
+      "velocityReturnError": 4.335654627268126e-09,
+      "maxRelativeEnergyError": 2.8774887208479055e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Yin-yang I (Suvakov-Dmitrasinovic II.C-1)",
+    "N": 3,
+    "seed": 13,
+    "dt": 3.42603223428125e-05,
+    "tot_time": 320000,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.2827020949,
+        0.3272089716,
+        0.0
+      ],
+      [
+        0.2827020949,
+        0.3272089716,
+        0.0
+      ],
+      [
+        -0.5654041898,
+        -0.6544179432,
+        0.0
+      ]
+    ],
+    "period": 10.9633031497,
+    "source": "Suvakov & Dmitrasinovic, PRL 110, 114301 (2013); SJTU catalogue II.C-1",
+    "note": null,
+    "id": "yin-yang-i",
+    "displayName": "Yin-yang I",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 10.9633031497,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/yin-yang-i.svg",
+    "trajectory": "data/trajectories/yin-yang-i.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 10.9633031497,
+      "positionReturnError": 4.800765876045807e-09,
+      "normalizedPositionReturnError": 4.800765876045807e-09,
+      "velocityReturnError": 5.474965845953436e-09,
+      "maxRelativeEnergyError": 1.549242751491958e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Spatial three-body O_3(1.0) (Li-Liao)",
+    "N": 3,
+    "seed": 14,
+    "recommended_method": "2",
+    "dt": 0.0004999723387210509,
+    "tot_time": 13664,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.476878264280312
+      ]
+    ],
+    "velocities": [
+      [
+        0.402136910074724,
+        0.180356951286259,
+        0.210445128137873
+      ],
+      [
+        0.402136910074724,
+        0.180356951286259,
+        -0.210445128137873
+      ],
+      [
+        -0.804273820149448,
+        -0.360713902572518,
+        0.0
+      ]
+    ],
+    "period": 6.83162203628444,
+    "source": "Li & Liao, arXiv:2508.08568; O_3(1.0), https://github.com/sjtu-liao/three-body/blob/main/initial-condition-of-3D-periodic-orbits.txt",
+    "note": "G = 1; all masses = 1. Published as linearly stable (S). RK4 recommended: 13664 fixed steps cover one period. Over 10 periods, final maximum position return error was about 3.24e-6 (about 1.03e-4 at twice this dt). Published coordinates retain a nonzero initial center of mass and zero total momentum. A small 3D position perturbation also remained close over 10 periods; finite-time checks do not prove long-term stability.",
+    "id": "spatial-three-body",
+    "displayName": "Spatial choreography",
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 6.83162203628444,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/spatial-three-body.svg",
+    "trajectory": "data/trajectories/spatial-three-body.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 6.83162203628444,
+      "positionReturnError": 4.986117892086685e-11,
+      "normalizedPositionReturnError": 4.986117892086685e-11,
+      "velocityReturnError": 7.258682752457258e-11,
+      "maxRelativeEnergyError": 3.0039110945999075e-11,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Star pentagon four-body choreography (Ouyang-Xie)",
+    "N": 4,
+    "seed": 15,
+    "recommended_method": "2",
+    "dt": 0.001,
+    "tot_time": 40000,
+    "positions": [
+      [
+        1.0598738926379,
+        1.7699901770118,
+        0.0
+      ],
+      [
+        0.0,
+        -0.80951135793043,
+        0.0
+      ],
+      [
+        -1.0598738926379,
+        1.7699901770118,
+        0.0
+      ],
+      [
+        0.0,
+        -2.7304689960932,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        -0.55391384867197,
+        -0.39895079845794,
+        0.0
+      ],
+      [
+        1.0936551555351,
+        0.0,
+        0.0
+      ],
+      [
+        -0.55391558212647,
+        0.39895379682134,
+        0.0
+      ],
+      [
+        0.01417427526245,
+        0.0,
+        0.0
+      ]
+    ],
+    "period": 40.0,
+    "source": "Ouyang & Xie, arXiv:1306.0119v2, Figure 1 and Theorem 1.1; https://arxiv.org/html/1306.0119",
+    "note": "G = 1; all masses = 1. Authors report planar linear stability; stability against 3D perturbations was not verified here. Full period = 40; the paper's T = 1 is a construction segment. Select RK4. Printed initial conditions are preserved, including residual total y-momentum about 3.00e-6. Maximum position return error is about 2.48e-3 after one period and 2.35e-2 after 10 periods at both dt = 0.002 and 0.001. Motion stayed bounded over this test; smaller steps alone did not improve closure. This is not a proof of long-term stability.",
+    "id": "four-body-pentagon",
+    "displayName": "Star pentagon",
+    "masses": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 40.0,
+    "softening": 0,
+    "category": "4-body",
+    "thumbnail": "assets/orbits/four-body-pentagon.svg",
+    "trajectory": "data/trajectories/four-body-pentagon.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 40.0,
+      "positionReturnError": 0.0024814571366718733,
+      "normalizedPositionReturnError": 0.0009088025318076796,
+      "velocityReturnError": 0.0007424444181684808,
+      "maxRelativeEnergyError": 2.059910351791793e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Four-loop chain five-body choreography (Simo; rounded initial data)",
+    "N": 5,
+    "seed": 16,
+    "recommended_method": "2",
+    "dt": 0.0003141592653589793,
+    "tot_time": 20000,
+    "positions": [
+      [
+        1.657666,
+        0.0,
+        0.0
+      ],
+      [
+        0.439775,
+        -0.169717,
+        0.0
+      ],
+      [
+        -1.268608,
+        -0.267651,
+        0.0
+      ],
+      [
+        -1.268608,
+        0.267651,
+        0.0
+      ],
+      [
+        0.439775,
+        0.169717,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0,
+        -0.593786,
+        0.0
+      ],
+      [
+        1.822785,
+        0.128248,
+        0.0
+      ],
+      [
+        1.271564,
+        0.168645,
+        0.0
+      ],
+      [
+        -1.271564,
+        0.168645,
+        0.0
+      ],
+      [
+        -1.822785,
+        0.128248,
+        0.0
+      ]
+    ],
+    "period": 6.283185307179586,
+    "source": "C. Simo, New Families of Solutions in N-Body Problems, Figure 1 and Table 1; https://www.math.uni-bielefeld.de/~rehmann/ECM/cdrom/3ecm/pdfs/pant3/simo.pdf",
+    "note": "G = 1; all masses = 1; planar Newtonian gravity without softening. Known periodic choreography; perturbation stability is not certified here. Published data are rounded to six decimal places; body 1 is reconstructed from zero center of mass and zero total momentum. RK4 default: 20000 steps over the nominal period 2*pi. Independent DOP853 integration of these printed data gives a maximum coordinate return difference about 5.05e-3 after 2*pi. This is an initial-data demonstration, not a refined high-precision periodic reference; reducing dt alone will not fix closure.",
+    "id": "five-body-chain",
+    "displayName": "Four-loop chain",
+    "masses": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 6.283185307179586,
+    "softening": 0,
+    "category": "5-body",
+    "thumbnail": "assets/orbits/five-body-chain.svg",
+    "trajectory": "data/trajectories/five-body-chain.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 6.283185307179586,
+      "positionReturnError": 0.005243841313864951,
+      "normalizedPositionReturnError": 0.0031633883507684608,
+      "velocityReturnError": 0.02316959029518573,
+      "maxRelativeEnergyError": 1.6665426455086447e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Doubly symmetric linear chain six-body (Kapela-Zgliczynski)",
+    "N": 6,
+    "seed": 17,
+    "recommended_method": "2",
+    "dt": 0.0003141592653589793,
+    "tot_time": 20000,
+    "positions": [
+      [
+        0.0,
+        1.887041548253914,
+        0.0
+      ],
+      [
+        0.140342838651,
+        0.797833002006,
+        0.0
+      ],
+      [
+        0.140342838651,
+        -0.797833002006,
+        0.0
+      ],
+      [
+        0.0,
+        -1.887041548253914,
+        0.0
+      ],
+      [
+        -0.140342838651,
+        -0.797833002006,
+        0.0
+      ],
+      [
+        -0.140342838651,
+        0.797833002006,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        -0.635277524319,
+        0.0,
+        0.0
+      ],
+      [
+        0.100637737317,
+        -2.03152227864,
+        0.0
+      ],
+      [
+        -0.100637737317,
+        -2.03152227864,
+        0.0
+      ],
+      [
+        0.635277524319,
+        0.0,
+        0.0
+      ],
+      [
+        -0.100637737317,
+        2.03152227864,
+        0.0
+      ],
+      [
+        0.100637737317,
+        2.03152227864,
+        0.0
+      ]
+    ],
+    "period": null,
+    "recurrence_time": 6.283185307179586,
+    "source": "Kapela & Zgliczynski, Nonlinearity 16 (2003), 1899-1918; Section 6, Equation (6.1), Table 7; https://arxiv.org/pdf/math/0304404",
+    "note": "G = 1; all masses = 1; planar Newtonian gravity without softening. The paper proves existence/local uniqueness of a periodic orbit, not perturbation stability. Initial values use the paper's interchanged-axis frame, with the last three states opposite to the first three. RK4 default: 20000 steps over 2*pi, a numerically checked recurrence interval, not an independently refined exact period. Printed parameters give a maximum coordinate return difference about 1.54e-6 in a tight DOP853 check. Finite-time reproduction does not prove stability.",
+    "id": "six-body-chain",
+    "displayName": "Symmetric chain",
+    "masses": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 6.283185307179586,
+    "softening": 0,
+    "category": "6-body",
+    "thumbnail": "assets/orbits/six-body-chain.svg",
+    "trajectory": "data/trajectories/six-body-chain.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 6.283185307179586,
+      "positionReturnError": 1.6218958621595896e-06,
+      "normalizedPositionReturnError": 8.594913364045086e-07,
+      "velocityReturnError": 1.007783346862178e-05,
+      "maxRelativeEnergyError": 1.094387871570478e-14,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Rounded triangle four-body orbit (Ouyang-Xie, theta=5*pi/12)",
+    "N": 4,
+    "seed": 18,
+    "recommended_method": "2",
+    "dt": 0.001,
+    "tot_time": 24000,
+    "positions": [
+      [
+        0.9885667998,
+        1.984831768,
+        0.0
+      ],
+      [
+        0.0,
+        -1.067317853,
+        0.0
+      ],
+      [
+        -0.9885667998,
+        1.984831768,
+        0.0
+      ],
+      [
+        0.0,
+        -2.902345684,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        -0.5187341985,
+        -0.4460463326,
+        0.0
+      ],
+      [
+        1.064058961,
+        0.0,
+        0.0
+      ],
+      [
+        -0.5187107584,
+        0.4460354291,
+        0.0
+      ],
+      [
+        -0.02661400412,
+        0.0,
+        0.0
+      ]
+    ],
+    "period": 24.0,
+    "source": "Ouyang & Xie, arXiv:1306.0119v2, Appendix C; https://arxiv.org/pdf/1306.0119",
+    "note": "G = 1; all masses = 1; no softening. Authors report planar linear stability, not stability against arbitrary 3D perturbations. Printed initial conditions are preserved, including rounding residuals in total momentum. These data are a periodic-orbit demonstration, not an exact trajectory reference. RK4 recommended. Four separate rounded triangular loops; full period = 24.",
+    "id": "four-body-rounded-triangle",
+    "displayName": "Rounded triangles",
+    "masses": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 24.0,
+    "softening": 0,
+    "category": "4-body",
+    "thumbnail": "assets/orbits/four-body-rounded-triangle.svg",
+    "trajectory": "data/trajectories/four-body-rounded-triangle.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 24.0,
+      "positionReturnError": 0.001885566301411151,
+      "normalizedPositionReturnError": 0.0006496697866852551,
+      "velocityReturnError": 0.0006372688519600524,
+      "maxRelativeEnergyError": 2.560216469856227e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Seven-pointed star four-body choreography (Ouyang-Xie, theta=3*pi/7)",
+    "N": 4,
+    "seed": 19,
+    "recommended_method": "2",
+    "dt": 0.001,
+    "tot_time": 56000,
+    "positions": [
+      [
+        0.9421459089,
+        2.189431278,
+        0.0
+      ],
+      [
+        0.0,
+        -1.300514651,
+        0.0
+      ],
+      [
+        -0.9421459089,
+        2.189431278,
+        0.0
+      ],
+      [
+        0.0,
+        -3.078347905,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        -0.4908870906,
+        -0.474846006,
+        0.0
+      ],
+      [
+        1.039544889,
+        0.0,
+        0.0
+      ],
+      [
+        -0.4908437595,
+        0.4748326024,
+        0.0
+      ],
+      [
+        -0.05781403894,
+        0.0,
+        0.0
+      ]
+    ],
+    "period": 56.0,
+    "source": "Ouyang & Xie, arXiv:1306.0119v2, Appendix C; https://arxiv.org/pdf/1306.0119",
+    "note": "G = 1; all masses = 1; no softening. Authors report planar linear stability, not stability against arbitrary 3D perturbations. Printed initial conditions are preserved, including rounding residuals in total momentum. These data are a periodic-orbit demonstration, not an exact trajectory reference. RK4 recommended. Seven-pointed star; full period = 56.",
+    "id": "four-body-seven-star",
+    "displayName": "Seven-pointed star",
+    "masses": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 56.0,
+    "softening": 0,
+    "category": "4-body",
+    "thumbnail": "assets/orbits/four-body-seven-star.svg",
+    "trajectory": "data/trajectories/four-body-seven-star.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 56.0,
+      "positionReturnError": 0.008539735859047165,
+      "normalizedPositionReturnError": 0.0027741295404513948,
+      "velocityReturnError": 0.0029028357321796154,
+      "maxRelativeEnergyError": 4.389224719648776e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Spatial trefoil knot five-body choreography (Calleja et al.; unstable)",
+    "N": 5,
+    "seed": 20,
+    "recommended_method": "2",
+    "dt": 0.0002677813909139374,
+    "tot_time": 20000,
+    "positions": [
+      [
+        -0.39903756649861777,
+        -0.09299265926378744,
+        0.1829099055907283
+      ],
+      [
+        0.008012590877564212,
+        0.7091408971392672,
+        -0.1567892242427046
+      ],
+      [
+        0.011509492462337659,
+        -0.7082990914756226,
+        0.15748026924135244
+      ],
+      [
+        -0.40169062921207044,
+        0.09031446405805676,
+        -0.18401094695353093
+      ],
+      [
+        0.7812061123707877,
+        0.0018363895420859667,
+        0.0004099963641548117
+      ]
+    ],
+    "velocities": [
+      [
+        -1.3821069505271137,
+        1.0277095809664238,
+        0.6222079816262104
+      ],
+      [
+        1.1292332229742594,
+        -0.4559748544960876,
+        -0.3877208205255431
+      ],
+      [
+        -1.1268088645945795,
+        -0.464535398124248,
+        -0.38673349654944583
+      ],
+      [
+        1.376106770853535,
+        1.0343363125185006,
+        0.6117302458963038
+      ],
+      [
+        0.003575821293896543,
+        -1.1415356408645954,
+        -0.45948391044752485
+      ]
+    ],
+    "period": 5.355627818278749,
+    "source": "Calleja et al., arXiv:1901.03738v2, Theorem 13, Table 1 and Eqs. (1), (7); https://arxiv.org/pdf/1901.03738",
+    "note": "G = 1; all masses = 1; no softening. Genuine spatial (3,2) torus knot. Authors prove existence and explicitly describe these choreographies as unstable. Initial inertial positions and velocities reconstructed from all 25 published Fourier modes, with omega = 3*sqrt(s1); physical period = 6*pi/omega, not 6*pi. RK4 recommended for one-period viewing; numerical and initial-data errors grow over time.",
+    "id": "five-body-trefoil",
+    "displayName": "Spatial trefoil knot",
+    "masses": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 5.355627818278749,
+    "softening": 0,
+    "category": "5-body",
+    "thumbnail": "assets/orbits/five-body-trefoil.svg",
+    "trajectory": "data/trajectories/five-body-trefoil.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 5.355627818278749,
+      "positionReturnError": 4.898736869867558e-08,
+      "normalizedPositionReturnError": 6.270717270230331e-08,
+      "velocityReturnError": 2.643536040091812e-07,
+      "maxRelativeEnergyError": 2.1727684681882566e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "name": "Nonsymmetric six-body choreography (Kapela-Simo; numerically refined)",
+    "N": 6,
+    "seed": 21,
+    "recommended_method": "2",
+    "dt": 0.0003141592653589793,
+    "tot_time": 20000,
+    "positions": [
+      [
+        1.6566470691656812,
+        0.0,
+        0.0
+      ],
+      [
+        0.5929425965189835,
+        0.17186502100500853,
+        0.0
+      ],
+      [
+        -0.5016914678137887,
+        0.5377928123919001,
+        0.0
+      ],
+      [
+        -1.1492183450211289,
+        -0.11931360604061547,
+        0.0
+      ],
+      [
+        -1.087425278745964,
+        -0.532406195147601,
+        0.0
+      ],
+      [
+        0.48874542589621695,
+        -0.0579380322086922,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0,
+        -0.6468913291251044,
+        0.0
+      ],
+      [
+        -2.1743153526927417,
+        0.5002318592998576,
+        0.0
+      ],
+      [
+        0.413920174643262,
+        0.16258946550355025,
+        0.0
+      ],
+      [
+        -1.7144291870853694,
+        -0.31427360948068805,
+        0.0
+      ],
+      [
+        1.2771403016244145,
+        0.742549888740571,
+        0.0
+      ],
+      [
+        2.197684063510435,
+        -0.44420627493818643,
+        0.0
+      ]
+    ],
+    "period": 6.283185307179586,
+    "source": "Kapela & Simo, Nonlinearity 20 (2007), Section 4, Theorem 5.3, Figure 3, Table 3; https://ww2.ii.uj.edu.pl/~kapela/papers/nosym.pdf",
+    "note": "G = 1; all masses = 1; no softening. Planar nonsymmetric periodic choreography. The paper proves existence; its stability theorem concerns the three-body figure eight, not this orbit. Table 3 rounded data are the starting guess; initial values here are numerically refined by imposing the T/6 choreography condition at fixed T = 2*pi, with y1 = vx1 = 0 and zero total center of mass/momentum. This is a local numerical refinement, not newly published precision or a rigorous stability proof. RK4 recommended. Maximum parameter correction: 9.48e-09; tight DOP853 one-period return distance: 1.08e-08.",
+    "id": "six-body-nonsymmetric",
+    "displayName": "Nonsymmetric choreography",
+    "masses": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "duration": 6.283185307179586,
+    "softening": 0,
+    "category": "6-body",
+    "thumbnail": "assets/orbits/six-body-nonsymmetric.svg",
+    "trajectory": "data/trajectories/six-body-nonsymmetric.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "local-project",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 6.283185307179586,
+      "positionReturnError": 1.802127335768069e-07,
+      "normalizedPositionReturnError": 1.0878160890814568e-07,
+      "velocityReturnError": 8.465430997070046e-07,
+      "maxRelativeEnergyError": 7.309903517658888e-14,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "bumblebee",
+    "name": "Bumblebee",
+    "displayName": "Bumblebee",
+    "N": 3,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.184278506469727,
+        0.587188195800781,
+        0.0
+      ],
+      [
+        0.184278506469727,
+        0.587188195800781,
+        0.0
+      ],
+      [
+        -0.368557012939454,
+        -1.174376391601562,
+        0.0
+      ]
+    ],
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "period": 63.5345412733264,
+    "duration": 63.5345412733264,
+    "dt": 1e-05,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/bumblebee.svg",
+    "trajectory": "data/trajectories/bumblebee.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "published-addition",
+    "preferredPlayback": "reference",
+    "integrationNote": "High-precision trajectory playback is the default. Fixed-step comparison is an experiment: close encounters can cause large energy errors even at dt = 0.00001; monitor energy drift.",
+    "source": "Suvakov & Dmitrasinovic, A guide to hunting periodic three-body orbits, Am. J. Phys. 82, 609-619 (2014), Table I (p. 615). https://suki.phy.bg.ac.rs/AJP_Suvakov_Dmitrasinovic.pdf ; original discovery: https://arxiv.org/abs/1303.0181",
+    "note": "Published rounded initial conditions; the preview integrates one quoted period with DOP853. Long integrations can depart from the nominal periodic solution. The live solver is not forced to close or reset the orbit. Finite-time reproduction does not establish perturbation stability.",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 63.5345412733264,
+      "positionReturnError": 0.00022385242431506314,
+      "normalizedPositionReturnError": 0.00022385242431506314,
+      "velocityReturnError": 0.00022717399013536554,
+      "maxRelativeEnergyError": 2.396714523346888e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "butterfly-iv",
+    "name": "Butterfly IV",
+    "displayName": "Butterfly IV",
+    "N": 3,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.350112121391296,
+        0.0793394773483276,
+        0.0
+      ],
+      [
+        0.350112121391296,
+        0.0793394773483276,
+        0.0
+      ],
+      [
+        -0.700224242782592,
+        -0.1586789546966552,
+        0.0
+      ]
+    ],
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "period": 79.4758748952101,
+    "duration": 79.4758748952101,
+    "dt": 1e-05,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/butterfly-iv.svg",
+    "trajectory": "data/trajectories/butterfly-iv.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "published-addition",
+    "preferredPlayback": "reference",
+    "integrationNote": "High-precision trajectory playback is the default. Fixed-step comparison is an experiment: close encounters can cause large energy errors even at dt = 0.00001; monitor energy drift.",
+    "source": "Suvakov & Dmitrasinovic, A guide to hunting periodic three-body orbits, Am. J. Phys. 82, 609-619 (2014), Table I (p. 615). https://suki.phy.bg.ac.rs/AJP_Suvakov_Dmitrasinovic.pdf ; original discovery: https://arxiv.org/abs/1303.0181",
+    "note": "Published rounded initial conditions; the preview integrates one quoted period with DOP853. Long integrations can depart from the nominal periodic solution. The live solver is not forced to close or reset the orbit. Finite-time reproduction does not establish perturbation stability.",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 79.4758748952101,
+      "positionReturnError": 0.0007114466333315083,
+      "normalizedPositionReturnError": 0.0007114466333315083,
+      "velocityReturnError": 0.0012409051016932955,
+      "maxRelativeEnergyError": 5.504403743411183e-08,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "yarn",
+    "name": "Yarn",
+    "displayName": "Yarn",
+    "N": 3,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.559064247131347,
+        0.349191558837891,
+        0.0
+      ],
+      [
+        0.559064247131347,
+        0.349191558837891,
+        0.0
+      ],
+      [
+        -1.118128494262694,
+        -0.698383117675782,
+        0.0
+      ]
+    ],
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "period": 55.5017624421301,
+    "duration": 55.5017624421301,
+    "dt": 1e-05,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/yarn.svg",
+    "trajectory": "data/trajectories/yarn.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "published-addition",
+    "preferredPlayback": "reference",
+    "integrationNote": "High-precision trajectory playback is the default. Fixed-step comparison is an experiment: close encounters can cause large energy errors even at dt = 0.00001; monitor energy drift.",
+    "source": "Suvakov & Dmitrasinovic, A guide to hunting periodic three-body orbits, Am. J. Phys. 82, 609-619 (2014), Table I (p. 615). https://suki.phy.bg.ac.rs/AJP_Suvakov_Dmitrasinovic.pdf ; original discovery: https://arxiv.org/abs/1303.0181",
+    "note": "Published rounded initial conditions; the preview integrates one quoted period with DOP853. Long integrations can depart from the nominal periodic solution. The live solver is not forced to close or reset the orbit. Finite-time reproduction does not establish perturbation stability.",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 55.5017624421301,
+      "positionReturnError": 0.000868143683213434,
+      "normalizedPositionReturnError": 0.000868143683213434,
+      "velocityReturnError": 0.0008237641472191339,
+      "maxRelativeEnergyError": 3.9484462102333084e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "yin-yang-ii",
+    "name": "Yin-yang II",
+    "displayName": "Yin-yang II",
+    "N": 3,
+    "positions": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.416822143554688,
+        0.330333312988282,
+        0.0
+      ],
+      [
+        0.416822143554688,
+        0.330333312988282,
+        0.0
+      ],
+      [
+        -0.833644287109376,
+        -0.660666625976564,
+        0.0
+      ]
+    ],
+    "masses": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "period": 55.78982856891,
+    "duration": 55.78982856891,
+    "dt": 1e-05,
+    "softening": 0,
+    "category": "3-body",
+    "thumbnail": "assets/orbits/yin-yang-ii.svg",
+    "trajectory": "data/trajectories/yin-yang-ii.json",
+    "recommendedMethod": "rk4",
+    "catalogOrigin": "published-addition",
+    "preferredPlayback": "reference",
+    "integrationNote": "High-precision trajectory playback is the default. Fixed-step comparison is an experiment: close encounters can cause large energy errors even at dt = 0.00001; monitor energy drift.",
+    "source": "Suvakov & Dmitrasinovic, A guide to hunting periodic three-body orbits, Am. J. Phys. 82, 609-619 (2014), Table I (p. 615). https://suki.phy.bg.ac.rs/AJP_Suvakov_Dmitrasinovic.pdf ; original discovery: https://arxiv.org/abs/1303.0181",
+    "note": "Published rounded initial conditions; the preview integrates one quoted period with DOP853. Long integrations can depart from the nominal periodic solution. The live solver is not forced to close or reset the orbit. Finite-time reproduction does not establish perturbation stability.",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 55.78982856891,
+      "positionReturnError": 0.0005301705341005344,
+      "normalizedPositionReturnError": 0.0005301705341005344,
+      "velocityReturnError": 0.000623269445794842,
+      "maxRelativeEnergyError": 9.217178854334414e-09,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "li-liao-o2-1p2",
+    "name": "O2 (1.2) · spatial",
+    "displayName": "O2 (1.2) · spatial",
+    "N": 3,
+    "positions": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1.02200578272669
+      ]
+    ],
+    "velocities": [
+      [
+        -0.272600007460296,
+        -0.432093711947155,
+        0.629473407171139
+      ],
+      [
+        -0.272600007460296,
+        -0.432093711947155,
+        -0.629473407171139
+      ],
+      [
+        0.45433334576716,
+        0.7201561865785917,
+        0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1.2
+    ],
+    "period": 6.90577639826182,
+    "duration": 6.90577639826182,
+    "dt": 0.0001,
+    "source": "https://github.com/sjtu-liao/three-body/blob/b96b0193579a9952299d710ed616f529bb7cf898/initial-condition-of-3D-periodic-orbits.txt",
+    "note": "Li & Liao 3D periodic-orbit catalog, arXiv:2508.08568. Source classification U (linearly unstable); a closed finite-time orbit is not a stability guarantee. The initial nonzero center of mass is preserved.",
+    "catalogOrigin": "video-requested",
+    "preferredPlayback": "live",
+    "softening": 0,
+    "literatureStability": "U",
+    "integrationNote": "RK4 and KDK were checked over the displayed time interval at dt = 0.0001. This finite-time check does not prove long-term perturbation stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/li-liao-o2-1p2.svg",
+    "trajectory": "data/trajectories/li-liao-o2-1p2.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 6.90577639826182,
+      "positionReturnError": 4.2127821027620394e-14,
+      "normalizedPositionReturnError": 4.1220726672626304e-14,
+      "velocityReturnError": 3.77374996858752e-14,
+      "maxRelativeEnergyError": 3.0663248237116994e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "li-liao-o26-1p1",
+    "name": "O26 (1.1) · spatial",
+    "displayName": "O26 (1.1) · spatial",
+    "N": 3,
+    "positions": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.617172796472047
+      ]
+    ],
+    "velocities": [
+      [
+        0.505639109864963,
+        0.289239073968664,
+        0.00634784314640099
+      ],
+      [
+        0.505639109864963,
+        0.289239073968664,
+        -0.00634784314640099
+      ],
+      [
+        -0.9193438361181144,
+        -0.5258892253975709,
+        0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1.1
+    ],
+    "period": 27.3815024124891,
+    "duration": 27.3815024124891,
+    "dt": 0.0001,
+    "source": "https://github.com/sjtu-liao/three-body/blob/b96b0193579a9952299d710ed616f529bb7cf898/initial-condition-of-3D-periodic-orbits.txt",
+    "note": "Li & Liao 3D periodic-orbit catalog, arXiv:2508.08568. Source classification U (linearly unstable); a closed finite-time orbit is not a stability guarantee. The initial nonzero center of mass is preserved.",
+    "catalogOrigin": "video-requested",
+    "preferredPlayback": "live",
+    "softening": 0,
+    "literatureStability": "U",
+    "integrationNote": "RK4 and KDK were checked over the displayed time interval at dt = 0.0001. This finite-time check does not prove long-term perturbation stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/li-liao-o26-1p1.svg",
+    "trajectory": "data/trajectories/li-liao-o26-1p1.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 27.3815024124891,
+      "positionReturnError": 6.033430699711861e-10,
+      "normalizedPositionReturnError": 6.033430699711861e-10,
+      "velocityReturnError": 5.904159300883684e-10,
+      "maxRelativeEnergyError": 4.375781724419718e-11,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "free-fall-f64",
+    "name": "Free fall F64 (1, 0.8, 0.6)",
+    "displayName": "Free fall F64 (1, 0.8, 0.6)",
+    "N": 3,
+    "positions": [
+      [
+        -0.5,
+        0,
+        0
+      ],
+      [
+        0.5,
+        0,
+        0
+      ],
+      [
+        0.1635781743,
+        0.5519695391,
+        0
+      ]
+    ],
+    "velocities": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "masses": [
+      1,
+      0.8,
+      0.6
+    ],
+    "period": 9.7486824006,
+    "duration": 9.7486824006,
+    "dt": 0.0001,
+    "source": "https://github.com/sjtu-liao/three-body/blob/b96b0193579a9952299d710ed616f529bb7cf898/free-fall-3b-pictures.md",
+    "note": "Li & Liao, New Astronomy 70, 22-26 (2019), F64(1,0.8,0.6). All three bodies start from rest. The initial values are the published rounded values; close encounters make fixed-step reproduction demanding.",
+    "catalogOrigin": "video-requested",
+    "preferredPlayback": "reference",
+    "softening": 0,
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/free-fall-f64.svg",
+    "trajectory": "data/trajectories/free-fall-f64.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 9.7486824006,
+      "positionReturnError": 7.239543212452999e-08,
+      "normalizedPositionReturnError": 1.2575244605318062e-07,
+      "velocityReturnError": 2.385269039204529e-07,
+      "maxRelativeEnergyError": 1.3253727183116175e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "li-liao-ia3",
+    "name": "I.A.3 i.c.",
+    "displayName": "I.A.3 i.c.",
+    "N": 3,
+    "positions": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "velocities": [
+      [
+        0.6150407229,
+        0.5226158545,
+        0
+      ],
+      [
+        0.6150407229,
+        0.5226158545,
+        0
+      ],
+      [
+        -1.2300814458,
+        -1.045231709,
+        0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1
+    ],
+    "period": 37.3205235945,
+    "duration": 37.3205235945,
+    "dt": 0.0001,
+    "source": "https://github.com/sjtu-liao/three-body/blob/b96b0193579a9952299d710ed616f529bb7cf898/three-body-pictures.md",
+    "note": "Li & Liao, Science China Physics, Mechanics & Astronomy 60, 129511 (2017). Isosceles-collinear initial configuration, class I.A.3. Published rounded initial conditions; no perturbation stability claim is added here.",
+    "catalogOrigin": "video-requested",
+    "preferredPlayback": "live",
+    "softening": 0,
+    "integrationNote": "RK4 and KDK were checked over the displayed time interval at dt = 0.0001. This finite-time check does not prove long-term perturbation stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/li-liao-ia3.svg",
+    "trajectory": "data/trajectories/li-liao-ia3.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 37.3205235945,
+      "positionReturnError": 2.6471231139231036e-07,
+      "normalizedPositionReturnError": 2.6471231139231036e-07,
+      "velocityReturnError": 2.5564762846389026e-07,
+      "maxRelativeEnergyError": 3.1376524611956026e-11,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "liao-2022-table3-b",
+    "name": "2022 NA · Table 3(b)",
+    "displayName": "2022 NA · Table 3(b)",
+    "N": 3,
+    "positions": [
+      [
+        -0.97138,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "velocities": [
+      [
+        0,
+        -1.37584,
+        0
+      ],
+      [
+        0,
+        -0.34528,
+        0
+      ],
+      [
+        0,
+        1.519362144,
+        0
+      ]
+    ],
+    "masses": [
+      0.5312,
+      2.2837,
+      1
+    ],
+    "period": null,
+    "duration": 7.0421,
+    "dt": 0.0001,
+    "source": "https://arxiv.org/html/2106.11010v2#S2.T3",
+    "note": "Liao, Li & Yang, New Astronomy 96, 101850 (2022), Table 3(b). Published ANN-predicted, rounded initial values. Relative periodicity refers to a rotating reference frame; the website retains inertial positions and velocities. The listed duration is one relative period, not inertial closure.",
+    "catalogOrigin": "video-requested",
+    "preferredPlayback": "live",
+    "softening": 0,
+    "relativePeriodic": true,
+    "relativeRotationAngle": 0.38316088765562,
+    "recurrence_time": 7.0421,
+    "integrationNote": "RK4 and KDK were checked over the displayed time interval at dt = 0.0001. This finite-time check does not prove long-term perturbation stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/liao-2022-table3-b.svg",
+    "trajectory": "data/trajectories/liao-2022-table3-b.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 7.0421,
+      "positionReturnError": 0.5465110821274033,
+      "normalizedPositionReturnError": 0.5465110821274033,
+      "velocityReturnError": 0.5796207041969473,
+      "maxRelativeEnergyError": 6.851638098972116e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration.",
+      "relativePositionReturnError": 0.0006129199565449991,
+      "relativePeriodNote": "Relative rotation about the center of mass; the inertial-frame curve need not close."
+    },
+    "thumbnailReferenceFrame": "co-rotating"
+  },
+  {
+    "id": "liao-2022-table4-b",
+    "name": "2022 NA · Table 4(b)",
+    "displayName": "2022 NA · Table 4(b)",
+    "N": 3,
+    "positions": [
+      [
+        -1.90809,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "velocities": [
+      [
+        0,
+        -0.50283,
+        0
+      ],
+      [
+        0,
+        -0.08614,
+        0
+      ],
+      [
+        0,
+        0.8041795380000001,
+        0
+      ]
+    ],
+    "masses": [
+      1.5142,
+      0.4968,
+      1
+    ],
+    "period": null,
+    "duration": 8.2924,
+    "dt": 0.0001,
+    "source": "https://arxiv.org/html/2106.11010v2#S2.T4",
+    "note": "Liao, Li & Yang, New Astronomy 96, 101850 (2022), Table 4(b). Published ANN-predicted, rounded initial values. Relative periodicity refers to a rotating reference frame; the website retains inertial positions and velocities. The listed duration is one relative period, not inertial closure.",
+    "catalogOrigin": "video-requested",
+    "preferredPlayback": "live",
+    "softening": 0,
+    "relativePeriodic": true,
+    "relativeRotationAngle": 0.0105056462558377,
+    "recurrence_time": 8.2924,
+    "integrationNote": "RK4 and KDK were checked over the displayed time interval at dt = 0.0001. This finite-time check does not prove long-term perturbation stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/liao-2022-table4-b.svg",
+    "trajectory": "data/trajectories/liao-2022-table4-b.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 8.2924,
+      "positionReturnError": 0.015180483940995517,
+      "normalizedPositionReturnError": 0.007955853204511065,
+      "velocityReturnError": 0.008161915971860667,
+      "maxRelativeEnergyError": 1.397960003199667e-14,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration.",
+      "relativePositionReturnError": 0.004515568153107792,
+      "relativePeriodNote": "Relative rotation about the center of mass; the inertial-frame curve need not close."
+    },
+    "thumbnailReferenceFrame": "co-rotating"
+  },
+  {
+    "id": "henon-28",
+    "name": "Hénon 28 · relative periodic",
+    "displayName": "Hénon 28 · relative periodic",
+    "N": 3,
+    "positions": [
+      [
+        -0.170964,
+        0,
+        0
+      ],
+      [
+        -0.690108,
+        0,
+        0
+      ],
+      [
+        0.861071,
+        0,
+        0
+      ]
+    ],
+    "velocities": [
+      [
+        0,
+        0.853831,
+        0
+      ],
+      [
+        0,
+        -0.791866,
+        0
+      ],
+      [
+        0,
+        -0.0619658,
+        0
+      ]
+    ],
+    "masses": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "period": null,
+    "duration": 3.78099349,
+    "dt": 0.0001,
+    "source": "Hénon, A family of periodic solutions of the planar three-body problem, and their stability, Celestial Mechanics 13, 267-285 (1976), Table I, orbit 28. Displayed numerical parameters read from the user-requested video https://www.bilibili.com/video/BV1ag1vBaELo/ at 08:12.",
+    "note": "Six-to-eight digit video transcription. Relative-period validation against rotation -2.22042634 radians returns positions within about 5.6e-6. The video labels this critical stability; this site does not infer a stability proof. Inertial-frame trajectories do not close after one relative period.",
+    "catalogOrigin": "video-requested",
+    "preferredPlayback": "live",
+    "softening": 0,
+    "relativePeriodic": true,
+    "relativeRotationAngle": -2.22042634,
+    "recurrence_time": 3.78099349,
+    "integrationNote": "RK4 and KDK were checked over the displayed time interval at dt = 0.0001. This finite-time check does not prove long-term perturbation stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/henon-28.svg",
+    "trajectory": "data/trajectories/henon-28.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 3.78099349,
+      "positionReturnError": 1.5426856185269144,
+      "normalizedPositionReturnError": 1.7915893329666361,
+      "velocityReturnError": 1.5297154434580635,
+      "maxRelativeEnergyError": 3.497203027481441e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration.",
+      "relativePositionReturnError": 5.783254381804566e-06,
+      "relativePeriodNote": "Relative rotation about the center of mass; the inertial-frame curve need not close."
+    },
+    "thumbnailReferenceFrame": "co-rotating"
+  },
+  {
+    "id": "burrau-pythagorean",
+    "name": "Pythagorean three-body · Burrau",
+    "displayName": "Pythagorean three-body · Burrau",
+    "N": 3,
+    "positions": [
+      [
+        1,
+        3,
+        0
+      ],
+      [
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        -1,
+        0
+      ]
+    ],
+    "velocities": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "masses": [
+      3,
+      4,
+      5
+    ],
+    "period": null,
+    "duration": 40,
+    "dt": 0.0001,
+    "source": "C. Burrau (1913); Szebehely & Peters, Complete Solution of a General Problem of Three Bodies, Astronomical Journal 72, 876 (1967), Fig. 1. https://adsabs.harvard.edu/pdf/1967AJ.....72..876S",
+    "note": "Non-periodic chaotic initial-value problem: masses 3, 4, 5 opposite sides of length 3, 4, 5, released from rest. The reference shows a finite 40-time-unit interval, not a closed orbit. A 10-fold tolerance refinement agrees within about 3.2e-7 over this interval; extending double-precision output to t=70 was not converged and is intentionally not presented as a reliable reference.",
+    "catalogOrigin": "video-requested",
+    "preferredPlayback": "reference",
+    "softening": 0,
+    "nonPeriodic": true,
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/burrau-pythagorean.svg",
+    "trajectory": "data/trajectories/burrau-pythagorean.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 40,
+      "positionReturnError": 2.568432384962289,
+      "normalizedPositionReturnError": 0.8122096352619238,
+      "velocityReturnError": 1.7392384534316172,
+      "maxRelativeEnergyError": 4.805488300306933e-10,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "broucke-a1",
+    "name": "Broucke A1",
+    "displayName": "Broucke A1",
+    "N": 3,
+    "positions": [
+      [
+        -0.9892620043,
+        0.0,
+        0.0
+      ],
+      [
+        2.2096177241,
+        0.0,
+        0.0
+      ],
+      [
+        -1.2203557197,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0,
+        1.9169244185,
+        0.0
+      ],
+      [
+        0.0,
+        0.1910268738,
+        0.0
+      ],
+      [
+        0.0,
+        -2.1079512924,
+        0.0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1
+    ],
+    "period": 6.283213,
+    "duration": 6.283213,
+    "dt": 0.0001,
+    "softening": 0,
+    "source": "R. Broucke (1975), On relative periodic solutions of the planar general three-body problem; numerical initial conditions from the Belgrade Three-Body Gallery, http://three-body.ipb.ac.rs/bsol.php?id=0",
+    "sourceUrl": "http://three-body.ipb.ac.rs/bsol.php?id=0",
+    "sourceEnergy": -0.854131,
+    "sourceAngularMomentum": 1.098206,
+    "note": "Published gallery initial conditions have 10 decimal places and the reported period has 6 decimal places. G = 1; three unit masses. No softening. Finite numerical recurrence is not a proof of long-term stability.",
+    "catalogOrigin": "video-requested-addition",
+    "preferredPlayback": "live",
+    "integrationNote": "Fixed-step RK4 was checked over one quoted period at the displayed dt. Keep monitoring energy error during longer runs; finite-time recurrence does not prove long-term stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/broucke-a1.svg",
+    "trajectory": "data/trajectories/broucke-a1.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 6.283213,
+      "positionReturnError": 5.84484242517086e-05,
+      "normalizedPositionReturnError": 2.6451826311049e-05,
+      "velocityReturnError": 0.0005214899296595393,
+      "maxRelativeEnergyError": 6.070194031929584e-14,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "broucke-a10",
+    "name": "Broucke A10",
+    "displayName": "Broucke A10",
+    "N": 3,
+    "positions": [
+      [
+        -0.5426216182,
+        0.0,
+        0.0
+      ],
+      [
+        2.5274928067,
+        0.0,
+        0.0
+      ],
+      [
+        -1.9848711885,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0,
+        0.8750200467,
+        0.0
+      ],
+      [
+        0.0,
+        -0.0526955841,
+        0.0
+      ],
+      [
+        0.0,
+        -0.8223244626,
+        0.0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1
+    ],
+    "period": 32.610953,
+    "duration": 32.610953,
+    "dt": 0.0001,
+    "softening": 0,
+    "source": "R. Broucke (1975), On relative periodic solutions of the planar general three-body problem; numerical initial conditions from the Belgrade Three-Body Gallery, http://three-body.ipb.ac.rs/bsol.php?id=9",
+    "sourceUrl": "http://three-body.ipb.ac.rs/bsol.php?id=9",
+    "sourceEnergy": -0.518368,
+    "sourceAngularMomentum": 1.024216,
+    "note": "Published gallery initial conditions have 10 decimal places and the reported period has 6 decimal places. G = 1; three unit masses. No softening. Finite numerical recurrence is not a proof of long-term stability.",
+    "catalogOrigin": "video-requested-addition",
+    "preferredPlayback": "live",
+    "integrationNote": "Fixed-step RK4 was checked over one quoted period at the displayed dt. Keep monitoring energy error during longer runs; finite-time recurrence does not prove long-term stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/broucke-a10.svg",
+    "trajectory": "data/trajectories/broucke-a10.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 32.610953,
+      "positionReturnError": 0.001233337259861316,
+      "normalizedPositionReturnError": 0.00048796865280562854,
+      "velocityReturnError": 0.0007470582974221667,
+      "maxRelativeEnergyError": 2.7842951809782905e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "broucke-a15",
+    "name": "Broucke A15",
+    "displayName": "Broucke A15",
+    "N": 3,
+    "positions": [
+      [
+        -1.1889693067,
+        0.0,
+        0.0
+      ],
+      [
+        3.8201881837,
+        0.0,
+        0.0
+      ],
+      [
+        -2.631218877,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0,
+        0.8042120498,
+        0.0
+      ],
+      [
+        0.0,
+        0.0212794833,
+        0.0
+      ],
+      [
+        0.0,
+        -0.8254915331,
+        0.0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1
+    ],
+    "period": 92.056119,
+    "duration": 92.056119,
+    "dt": 0.0001,
+    "softening": 0,
+    "source": "R. Broucke (1975), On relative periodic solutions of the planar general three-body problem; numerical initial conditions from the Belgrade Three-Body Gallery, http://three-body.ipb.ac.rs/bsol.php?id=14",
+    "sourceUrl": "http://three-body.ipb.ac.rs/bsol.php?id=14",
+    "sourceEnergy": -0.383678,
+    "sourceAngularMomentum": 1.297157,
+    "note": "Published gallery initial conditions have 10 decimal places and the reported period has 6 decimal places. G = 1; three unit masses. No softening. Finite numerical recurrence is not a proof of long-term stability.",
+    "catalogOrigin": "video-requested-addition",
+    "preferredPlayback": "live",
+    "integrationNote": "Fixed-step RK4 was checked over one quoted period at the displayed dt. Keep monitoring energy error during longer runs; finite-time recurrence does not prove long-term stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/broucke-a15.svg",
+    "trajectory": "data/trajectories/broucke-a15.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 92.056119,
+      "positionReturnError": 0.0015407215259993464,
+      "normalizedPositionReturnError": 0.0004033103742305956,
+      "velocityReturnError": 0.000924636640492316,
+      "maxRelativeEnergyError": 3.8427482455692e-13,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "broucke-r3",
+    "name": "Broucke R3",
+    "displayName": "Broucke R3",
+    "N": 3,
+    "positions": [
+      [
+        0.8920281421,
+        0.0,
+        0.0
+      ],
+      [
+        -0.6628498947,
+        0.0,
+        0.0
+      ],
+      [
+        -0.2291782474,
+        0.0,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        0.0,
+        0.9957939373,
+        0.0
+      ],
+      [
+        0.0,
+        -1.6191613336,
+        0.0
+      ],
+      [
+        0.0,
+        0.6233673964,
+        0.0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1
+    ],
+    "period": 5.560814,
+    "duration": 5.560814,
+    "dt": 0.0001,
+    "softening": 0,
+    "source": "R. Broucke (1975), On relative periodic solutions of the planar general three-body problem; numerical initial conditions from the Belgrade Three-Body Gallery, http://three-body.ipb.ac.rs/bsol.php?id=18",
+    "sourceUrl": "http://three-body.ipb.ac.rs/bsol.php?id=18",
+    "sourceEnergy": -1.839988,
+    "sourceAngularMomentum": 1.818675,
+    "note": "Published gallery initial conditions have 10 decimal places and the reported period has 6 decimal places. G = 1; three unit masses. No softening. Finite numerical recurrence is not a proof of long-term stability.",
+    "catalogOrigin": "video-requested-addition",
+    "preferredPlayback": "live",
+    "integrationNote": "Fixed-step RK4 was checked over one quoted period at the displayed dt. Keep monitoring energy error during longer runs; finite-time recurrence does not prove long-term stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/broucke-r3.svg",
+    "trajectory": "data/trajectories/broucke-r3.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 5.560814,
+      "positionReturnError": 0.00036515656321439304,
+      "normalizedPositionReturnError": 0.0004093554294764139,
+      "velocityReturnError": 0.0012924327863598675,
+      "maxRelativeEnergyError": 2.5342215303100473e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "sheen-two-ovals",
+    "name": "Sheen · Two ovals",
+    "displayName": "Two ovals",
+    "N": 3,
+    "positions": [
+      [
+        0.486657678894505,
+        0.755041888583519,
+        0.0
+      ],
+      [
+        -0.681737994414464,
+        0.29366023319721,
+        0.0
+      ],
+      [
+        -0.02259632746864,
+        -0.612645601255358,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        -0.182709864466916,
+        0.363013287999004,
+        0.0
+      ],
+      [
+        -0.579074922540872,
+        -0.748157481446087,
+        0.0
+      ],
+      [
+        0.761784787007641,
+        0.385144193447218,
+        0.0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1
+    ],
+    "period": 4.012156415940929,
+    "duration": 4.012156415940929,
+    "dt": 0.0001,
+    "softening": 0,
+    "source": "Matthew Sheen, MAE5730_examples / 3BodySolutions / getSolutionNum.m, case 6. MAIN.m defines G = m1 = m2 = m3 = 1 and state order [x1,y1,x2,y2,x3,y3,vx1,vy1,vx2,vy2,vx3,vy3]. https://github.com/mws262/MAE5730_examples/blob/master/3BodySolutions/getSolutionNum.m",
+    "sourceUrl": "https://github.com/mws262/MAE5730_examples/blob/master/3BodySolutions/getSolutionNum.m",
+    "sourceCase": 6,
+    "note": "Original author initial conditions retained at full published precision, including their nonzero centre-of-mass position. G = 1; three unit masses; z = vz = 0. No softening or fitted replacement initial conditions. Finite numerical recurrence is not a proof of long-term stability.",
+    "catalogOrigin": "video-requested-addition",
+    "preferredPlayback": "live",
+    "integrationNote": "Fixed-step RK4 was checked over one quoted period at the displayed dt. Keep monitoring energy error during longer runs; finite-time recurrence does not prove long-term stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/sheen-two-ovals.svg",
+    "trajectory": "data/trajectories/sheen-two-ovals.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 4.012156415940929,
+      "positionReturnError": 1.2591167841172794e-10,
+      "normalizedPositionReturnError": 1.4016826906122723e-10,
+      "velocityReturnError": 2.1406885377445495e-10,
+      "maxRelativeEnergyError": 5.554277148158218e-15,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "sheen-gear-inside-oval",
+    "name": "Sheen · Gear inside oval",
+    "displayName": "Gear inside oval",
+    "N": 3,
+    "positions": [
+      [
+        0.335476420318203,
+        -0.243208301824394,
+        0.0
+      ],
+      [
+        0.010021708193205,
+        0.363104062311693,
+        0.0
+      ],
+      [
+        0.030978712523174,
+        0.423035485079015,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        1.047838171160758,
+        0.817404215288346,
+        0.0
+      ],
+      [
+        -0.84720090780794,
+        -0.235749148338353,
+        0.0
+      ],
+      [
+        -0.200636552532016,
+        -0.581655492859626,
+        0.0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1
+    ],
+    "period": 5.956867234319493,
+    "duration": 5.956867234319493,
+    "dt": 1e-05,
+    "softening": 0,
+    "source": "Matthew Sheen, MAE5730_examples / 3BodySolutions / getSolutionNum.m, case 16. MAIN.m defines G = m1 = m2 = m3 = 1 and state order [x1,y1,x2,y2,x3,y3,vx1,vy1,vx2,vy2,vx3,vy3]. https://github.com/mws262/MAE5730_examples/blob/master/3BodySolutions/getSolutionNum.m",
+    "sourceUrl": "https://github.com/mws262/MAE5730_examples/blob/master/3BodySolutions/getSolutionNum.m",
+    "sourceCase": 16,
+    "note": "Original author initial conditions retained at full published precision, including their nonzero centre-of-mass position. G = 1; three unit masses; z = vz = 0. No softening or fitted replacement initial conditions. Finite numerical recurrence is not a proof of long-term stability.",
+    "catalogOrigin": "video-requested-addition",
+    "preferredPlayback": "reference",
+    "integrationNote": "The author explicitly flags this orbit as extremely stiff. Default high-precision reference playback; fixed-step RK4/KDK can lose the shape around close encounters. Even the original initial conditions are finite-precision numerical data.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/sheen-gear-inside-oval.svg",
+    "trajectory": "data/trajectories/sheen-gear-inside-oval.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 5.956867234319493,
+      "positionReturnError": 0.00211016134290579,
+      "normalizedPositionReturnError": 0.004974821559329424,
+      "velocityReturnError": 0.005732168816738878,
+      "maxRelativeEnergyError": 8.755662158726699e-09,
+      "samples": 1201,
+      "numericalRecurrencePassed": false,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  },
+  {
+    "id": "sheen-ovals-with-flourishes",
+    "name": "Sheen · Ovals with flourishes",
+    "displayName": "Ovals with flourishes",
+    "N": 3,
+    "positions": [
+      [
+        0.716248295712871,
+        0.38428855304113,
+        0.0
+      ],
+      [
+        0.086172594591232,
+        1.342795868576616,
+        0.0
+      ],
+      [
+        0.538777980807643,
+        0.481049882655556,
+        0.0
+      ]
+    ],
+    "velocities": [
+      [
+        1.24526823089599,
+        2.444311951776573,
+        0.0
+      ],
+      [
+        -0.675224323690062,
+        -0.962879613630031,
+        0.0
+      ],
+      [
+        -0.570043907205925,
+        -1.481432338146543,
+        0.0
+      ]
+    ],
+    "masses": [
+      1,
+      1,
+      1
+    ],
+    "period": 8.094721472532424,
+    "duration": 8.094721472532424,
+    "dt": 1e-05,
+    "softening": 0,
+    "source": "Matthew Sheen, MAE5730_examples / 3BodySolutions / getSolutionNum.m, case 4. MAIN.m defines G = m1 = m2 = m3 = 1 and state order [x1,y1,x2,y2,x3,y3,vx1,vy1,vx2,vy2,vx3,vy3]. https://github.com/mws262/MAE5730_examples/blob/master/3BodySolutions/getSolutionNum.m",
+    "sourceUrl": "https://github.com/mws262/MAE5730_examples/blob/master/3BodySolutions/getSolutionNum.m",
+    "sourceCase": 4,
+    "note": "Original author initial conditions retained at full published precision, including their nonzero centre-of-mass position. G = 1; three unit masses; z = vz = 0. No softening or fitted replacement initial conditions. Finite numerical recurrence is not a proof of long-term stability.",
+    "catalogOrigin": "video-requested-addition",
+    "preferredPlayback": "live",
+    "integrationNote": "Fixed-step RK4 was checked over one quoted period at the displayed dt. Keep monitoring energy error during longer runs; finite-time recurrence does not prove long-term stability.",
+    "recommendedMethod": "rk4",
+    "category": "3-body",
+    "thumbnail": "assets/orbits/sheen-ovals-with-flourishes.svg",
+    "trajectory": "data/trajectories/sheen-ovals-with-flourishes.json",
+    "validation": {
+      "integrator": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-13,
+      "duration": 8.094721472532424,
+      "positionReturnError": 2.0949769168701135e-08,
+      "normalizedPositionReturnError": 1.556957665167685e-08,
+      "velocityReturnError": 2.4988782304037045e-07,
+      "maxRelativeEnergyError": 2.221933032186479e-12,
+      "samples": 1201,
+      "numericalRecurrencePassed": true,
+      "stabilityClaim": "No perturbation-stability claim is inferred from this finite-time integration."
+    }
+  }
+]

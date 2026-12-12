@@ -1,0 +1,31 @@
+/* Engineering experience: two editorial entries, with colour and type inherited
+   from the portfolio. Missing photographs use the shared, labelled placeholder. */
+.internship-group{container:internships/inline-size;width:100%;margin-top:28px}
+.internship-list{display:grid;grid-template-columns:1fr;gap:27px}
+.internship-entry{min-width:0;padding-top:20px;border-top:1px solid #b6bcc833}
+.chapter .internship-date,.internship-date{font-size:12px;letter-spacing:.035em;color:var(--gold,#edc889);line-height:1.6;margin:0}
+.chapter .internship-entry h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:400;letter-spacing:-.025em;line-height:1.2;margin:8px 0 0}
+.chapter .internship-role{font-size:12px;line-height:1.6;color:var(--muted,#a9b3c1);margin:7px 0 0}
+.chapter .internship-summary{font-size:14px;line-height:1.75;color:var(--ink,#edece6);margin:13px 0 0;max-width:40em}
+.internship-link{display:inline-flex;align-items:center;gap:13px;min-height:44px;padding:8px 0;margin-top:11px;border:0;background:none;color:var(--gold,#edc889);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.internship-link span{border-bottom:1px solid #edc88966;padding-bottom:3px}
+.internship-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.internship-link:hover{color:var(--ink,#edece6)}.internship-link:hover span{border-bottom-color:currentColor}
+.internship-link:focus-visible{outline:2px solid var(--cyan,#93c9f6);outline-offset:5px;border-radius:2px}
+@container internships (min-width:540px){.internship-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.internship-entry{display:flex;flex-direction:column;align-items:flex-start}.internship-link{margin-top:auto;padding-top:19px}}
+#mediaContent .internship-detail{padding:0;min-width:0}
+#mediaContent .internship-detail-heading{position:static;inset:auto;display:block;transform:none;width:auto;height:auto;padding:0 0 25px;margin:0 0 25px;background:none;border:0;border-bottom:1px solid #b6bcc833}
+#mediaContent .internship-detail .internship-date{font-size:12px;line-height:1.6;color:var(--gold,#edc889);margin:0}
+#mediaContent .internship-detail h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;font-weight:400;line-height:1.2;letter-spacing:-.025em;margin:9px 0 12px}
+#mediaContent .internship-detail .internship-organisation{font-size:13px;color:var(--muted,#a9b3c1);line-height:1.6;margin:0}
+.internship-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:start}
+.internship-detail-copy{min-width:0}
+#mediaContent .internship-detail-copy p{font-size:14px;line-height:1.85;margin:0 0 16px;color:var(--ink,#edece6);text-wrap:pretty}
+#mediaContent .internship-detail-copy .internship-detail-role{font-size:12px;color:var(--gold,#edc889);margin-bottom:15px}
+.internship-detail-copy ul{margin:0;padding-left:20px;font-size:14px;line-height:1.85;color:var(--ink,#edece6)}
+.internship-detail-copy li{padding-left:3px;margin:0 0 7px}
+.internship-figure{margin:0;min-width:0}
+#mediaContent .internship-figure img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;margin:0;border-radius:6px}
+.internship-figure figcaption{font-size:12px;line-height:1.75;margin-top:12px;color:var(--muted,#a9b3c1);overflow-wrap:anywhere}
+@media(max-width:700px){.internship-detail-layout{grid-template-columns:1fr;gap:22px}#mediaContent .internship-detail h3{font-size:34px}#mediaContent .internship-detail-heading{margin-bottom:22px;padding-bottom:20px}.internship-figure{max-width:480px}.internship-detail-copy ul{padding-left:18px}}
+@media(max-width:450px){.internship-group{margin-top:24px}.internship-list{gap:23px}.internship-entry{padding-top:18px}.chapter .internship-entry h3{font-size:28px}.chapter .internship-summary{font-size:14px;line-height:1.75}.internship-link{font-size:13px}#mediaContent .internship-detail h3{font-size:32px}#mediaContent .internship-detail-copy p,.internship-detail-copy ul{font-size:14px;line-height:1.8}}

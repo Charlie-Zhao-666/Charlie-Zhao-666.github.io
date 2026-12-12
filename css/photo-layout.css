@@ -1,0 +1,196 @@
+/* Opening comparison: the existing typography and night palette stay shared.
+   These rules end with the photo transition, before the live scene takes over. */
+#photoLayoutSwitch { display: none; }
+body:is(.photo-mode, .transition-mode) #photoLayoutSwitch {
+  position: absolute;
+  z-index: 8;
+  top: 94px;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 44px);
+  padding: 3px;
+  border: 1px solid #c4ccda26;
+  border-radius: 28px;
+  background: #080d16b8;
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+#photoLayoutSwitch button {
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: 23px;
+  color: #c1c9d5;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#photoLayoutSwitch button[aria-pressed="true"] { background: #e7eaf01c; color: var(--ink); }
+body.transition-mode #photoLayoutSwitch { opacity: 0; pointer-events: none; transition: opacity .25s; }
+body:is(.photo-mode, .transition-mode) #home .hero-copy { top: max(156px, clamp(112px, 17svh, 220px)); }
+body:is(.photo-mode, .transition-mode) #home .home-readings { top: max(156px, clamp(116px, 17.5svh, 225px)); }
+
+/* A: fill only the surrounding space with the author's same photograph. */
+html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode)::before {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  inset: -28px;
+  pointer-events: none;
+  background: url('../assets/mingantu-milky-way-original.png') center 58% / cover no-repeat;
+  filter: blur(24px) brightness(.55) saturate(.65);
+  opacity: calc(.68 * var(--photo-side-opacity, 1));
+}
+
+/* B: preserve the full original height and reveal its natural side width.
+   The image alone leaves the reading container; all text retains A's geometry. */
+html[data-photo-layout="wide"] body:is(.photo-mode, .transition-mode) #photoStage {
+  position: fixed;
+  inset: 0 auto auto 50%;
+  width: calc(100svh * 1539 / 1022);
+  height: 100svh;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+html[data-photo-layout="wide"] body:is(.photo-mode, .transition-mode) #heroPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+/* A narrow stage keeps the complete reading in document flow. The Continue
+   prompt follows it, then the right-aligned university and image attribution. */
+@media (max-width: 600px), (max-height: 612.245px) {
+  body:is(.photo-mode, .transition-mode) #photoLayoutSwitch { top: 84px; }
+  #photoLayoutSwitch button { padding-inline: 13px; }
+  body:is(.photo-mode, .transition-mode) #home { padding-top: 156px; }
+  body:is(.photo-mode, .transition-mode) #home .hero-copy,
+  body:is(.photo-mode, .transition-mode) #home .home-readings { top: auto; }
+}
+@media (min-width: 601px) and (min-height: 612.246px) and (max-height: 775px) {
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home {
+    display: flex;
+    flex-direction: column;
+    padding: 158px 0 28px;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  html[data-photo-layout="portrait"] body:is(.photo-mode, .transition-mode) #photoStage {
+    position: fixed;
+    inset: 0 auto auto var(--portrait-left);
+    width: var(--portrait-width);
+    height: 100svh;
+    z-index: -1;
+    pointer-events: none;
+  }
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home .hero-copy,
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home .home-readings,
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home .photo-hint,
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home .hero-aside {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-width: none;
+    margin: 32px var(--pad) 0;
+    transform: none;
+    flex: 0 0 auto;
+  }
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home .hero-copy { order: 1; margin-top: 0; }
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home .home-readings { order: 2; }
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home .photo-hint { order: 3; }
+  html:is([data-photo-layout="portrait"], [data-photo-layout="wide"]) body:is(.photo-mode, .transition-mode) #home .hero-aside { order: 4; }
+  html[data-photo-layout="portrait"] body.transition-mode #home { overflow-y: hidden; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body:is(.photo-mode, .transition-mode) #photoLayoutSwitch { background: #101723; backdrop-filter: none; }
+}
+
+/* C: a photographic gallery. The complete original has its own clear frame;
+   identity and reading occupy the dark side margins, never the photograph. */
+html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #home,
+html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) .site-header {
+  left: 0;
+  width: 100vw;
+}
+html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #home {
+  --gallery-gutter: clamp(24px, 2.6vw, 50px);
+  --gallery-column: clamp(230px, 20vw, 340px);
+}
+html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #photoStage {
+  position: absolute;
+  inset: 164px calc(var(--gallery-gutter) * 2 + var(--gallery-column)) 130px;
+  width: auto;
+  height: auto;
+  z-index: 0;
+  background: transparent;
+  pointer-events: none;
+}
+html[data-photo-layout="gallery"] #heroPhoto { object-fit: contain; object-position: 50% 50%; }
+html[data-photo-layout="gallery"] .photo-shade { display: none; }
+html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #home .hero-copy {
+  left: var(--gallery-gutter);
+  width: var(--gallery-column);
+}
+html[data-photo-layout="gallery"] #home .hero-copy h1 { font-size: clamp(64px, 6.3vw, 100px); }
+html[data-photo-layout="gallery"] #home .hero-motto > p { font-size: 24px; }
+html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #home .home-readings {
+  right: var(--gallery-gutter);
+  width: var(--gallery-column);
+  text-shadow: none;
+}
+html[data-photo-layout="gallery"] #home .literary-origin > p { font-size: 16px; }
+html[data-photo-layout="gallery"] #home .literary-origin blockquote p { font-size: 16px; }
+html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #home .photo-hint {
+  top: auto;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #home .hero-aside {
+  right: var(--gallery-gutter);
+  bottom: 32px;
+  width: var(--gallery-column);
+}
+@media (max-width: 1199px), (max-height: 775px) {
+  html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #home {
+    display: flex;
+    flex-direction: column;
+    padding: 158px 0 28px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    pointer-events: auto;
+    overscroll-behavior: contain;
+  }
+  html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #photoStage {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: calc(100% - 2 * var(--gallery-gutter));
+    height: auto;
+    aspect-ratio: 1539 / 1022;
+    margin: 0 var(--gallery-gutter);
+    flex: 0 0 auto;
+  }
+  html[data-photo-layout="gallery"] body:is(.photo-mode, .transition-mode) #home :is(.hero-copy, .home-readings, .photo-hint, .hero-aside) {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-width: 680px;
+    margin: 32px var(--gallery-gutter) 0;
+    transform: none;
+    flex: 0 0 auto;
+  }
+  html[data-photo-layout="gallery"] #home .hero-copy { order: 2; }
+  html[data-photo-layout="gallery"] #home .home-readings { order: 3; }
+  html[data-photo-layout="gallery"] #home .photo-hint { order: 4; }
+  html[data-photo-layout="gallery"] #home .hero-aside { order: 5; }
+  html[data-photo-layout="gallery"] body.transition-mode #home { overflow-y: hidden; }
+}
+@media (max-width: 600px), (max-height: 612.245px) {
+  #photoLayoutSwitch { gap: 1px; }
+  #photoLayoutSwitch button { padding-inline: 9px; font-size: 11px; }
+}

@@ -1,0 +1,30 @@
+/* Academic shortcuts remain available on the opening photograph. */
+.site-header nav [data-action="research-projects"]{min-height:44px;padding:10px 8px;white-space:nowrap}
+.nbody-report-edition{margin-top:28px}
+.nbody-report-edition h4{font-size:17px;font-weight:500;color:var(--ink)}
+.nbody-report-links{display:grid;gap:10px;list-style:none;padding:0;margin:12px 0 0}
+.nbody-report-links a{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;min-height:44px;padding:13px 16px;border:1px solid #394557;border-radius:6px;color:var(--ink);background:#111722;text-decoration:none}
+.nbody-report-links a:hover{background:#1c2533;border-color:var(--gold)}
+.nbody-report-links a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.nbody-report-links a span{min-width:0;overflow-wrap:anywhere}
+.nbody-report-links small{color:var(--muted);font-size:13px;white-space:nowrap}
+#mediaContent .nbody-report-version{font-size:13px;color:var(--muted)}
+.summary-download{text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
+@media(max-width:600px){
+ body.photo-mode .site-header{padding-inline:18px}
+ body.photo-mode .site-header nav{gap:10px}
+ body.photo-mode .site-header nav .cv-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;white-space:nowrap}
+ body.photo-mode .site-header nav #language{min-width:44px;min-height:44px}
+ body:not(.photo-mode) .site-header nav [data-action="research-projects"]{display:none}
+}
+
+/* The existing CV shortcut offers both PDF languages without widening the header. */
+body .site-header nav .cv-menu.cv-link{position:relative;display:block;padding:0;min-height:0}
+.cv-menu summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:12px 21px;cursor:pointer;list-style:none;border-radius:30px}
+.cv-menu summary::-webkit-details-marker{display:none}
+.cv-menu summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 11px}
+.cv-menu .cv-menu-links{position:absolute;right:0;top:calc(100% + 10px);width:184px;padding:6px;background:#141b26;border:1px solid #394557;border-radius:8px;box-shadow:0 12px 30px #0006}
+.site-header nav .cv-menu-links a{display:block;padding:12px;color:#f3f0e9!important;font-size:13px;font-weight:400;border-radius:4px;white-space:nowrap}
+.cv-menu-links a:hover{background:#263142}
+.cv-menu summary:focus-visible,.cv-menu-links a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:600px){.cv-menu summary{padding:10px 14px}}

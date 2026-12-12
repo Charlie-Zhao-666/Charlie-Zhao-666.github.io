@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Offline two-ship simulation lab: drag ballistics, moving-target prediction, intercept solving, delayed closed-loop correction, telescope view with manual aim and fire, and hit statistics. Human–AI validation use only." />
+  <title>Moving-Target Tracking &amp; Ballistics Lab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="./css/lab.css" />
+  <link rel="stylesheet" href="./css/tutorial.css" />
+  <script>
+  // Classic-script guard: if the module graph fails before the lab is ready, say so instead of a blank page.
+  (function () {
+    function fail(why) {
+      var app = document.getElementById('blab-app');
+      if (!app || app.dataset.ready === 'true') return;
+      var box = document.getElementById('blab-boot-error');
+      if (box) { box.hidden = false; box.querySelector('span').textContent = why; }
+    }
+    window.addEventListener('error', function (e) {
+      var t = e && e.target;
+      if (t && t !== window && t.tagName === 'SCRIPT') fail('cannot load ' + (t.getAttribute('src') || 'module'));
+      else if (typeof ErrorEvent !== 'undefined' && e instanceof ErrorEvent) fail(e.message || 'script error');
+    }, true);
+  })();
+  </script>
+</head>
+<body class="blab">
+<div class="blab-app" id="blab-app">
+  <header class="blab-header">
+    <div class="blab-brand">
+      <h1 data-i18n="title">Moving-Target Tracking &amp; Ballistics Lab</h1>
+      <p data-i18n="subtitle">An offline two-ship simulation inspired by World of Warships</p>
+    </div>
+    <button type="button" class="blab-offline" data-action="usage" aria-expanded="false" aria-controls="blab-usage" data-i18n="usage_badge">Offline simulation · human–AI validation use</button>
+    <div class="blab-header-actions">
+      <button type="button" class="blab-btn" data-action="language" aria-label="Switch to Chinese">中文</button>
+      <button type="button" class="blab-btn blab-btn-accent" data-action="tutorial" data-i18n="tutorial_button">Tutorial</button>
+      <button type="button" class="blab-btn" data-action="sources" data-i18n="sources_button">Design, validation &amp; sources</button>
+      <a class="blab-home" id="blab-home" data-lab-home href="../">← Back to website</a>
+    </div>
+  </header>
+
+  <section class="blab-usage" id="blab-usage" hidden aria-labelledby="blab-usage-title">
+    <h2 id="blab-usage-title" data-i18n="usage_title">Intended use</h2>
+    <p id="blab-usage-text">This code is intended only for human–AI or AI–AI scenarios within this offline simulator, educational demonstrations, and algorithm validation. It is not used in World of Warships matches against human players. It does not connect to the game client, read live match data, or send control inputs to the game, so it does not interfere with live matches or competitive balance. Ballistics, dispersion, and ship parameters combine community references with explicit simplifying assumptions; this is not a complete reproduction of the current game.</p>
+    <button type="button" class="blab-btn" data-action="usage-close" data-i18n="usage_close">Hide</button>
+  </section>
+
+  <nav class="blab-panelnav" data-i18n-aria="nav_panels" aria-label="Lab sections">
+    <button type="button" data-panel="controls" data-i18n="nav_controls">Controls</button>
+    <button type="button" data-panel="stage" data-i18n="nav_stage">Sea</button>
+    <button type="button" data-panel="diagnostics" data-i18n="nav_diagnostics">Diagnostics</button>
+  </nav>
+
+  <main class="blab-workspace" id="blab-workspace">
+    <aside class="blab-panel blab-controls" id="blab-controls">
+      <section class="blab-section">
+        <h2 data-i18n="panel_scenario">Scenario</h2>
+        <label class="blab-field"><span data-i18n="field_scenario">Scenario</span>
+          <select id="blab-scenario" data-field="scenario">
+            <option value="random" data-i18n-option="scenario.random">Random maneuvers</option>
+            <option value="stationary" data-i18n-option="scenario.stationary">Stationary</option>
+            <option value="straight" data-i18n-option="scenario.straight">Straight crossing</option>
+            <option value="circle" data-i18n-option="scenario.circle">Constant-rate circle</option>
+            <option value="sudden" data-i18n-option="scenario.sudden">Sudden rudder</option>
+          </select>
+        </label>
+        <label class="blab-field"><span data-i18n="field_seed">Seed</span>
+          <input id="blab-seed" data-field="seed" type="text" inputmode="numeric" autocomplete="off" value="42" aria-describedby="blab-seed-hint blab-seed-error" />
+        </label>
+        <p class="blab-hint" id="blab-seed-hint" data-i18n="seed_hint">Integer 0–2147483647. The same seed and inputs replay the same run.</p>
+        <p class="blab-field-error" id="blab-seed-error" role="alert" hidden></p>
+        <label class="blab-field"><span data-i18n="field_controller">Controller</span>
+          <select id="blab-controller" data-field="controller">
+            <option value="adaptive" data-i18n-option="controller.adaptive">Adaptive</option>
+            <option value="fixed90" data-i18n-option="controller.fixed90">Fixed 90%</option>
+          </select>
+        </label>
+        <p class="blab-hint" data-i18n="config_note">Changing the scenario, seed or controller starts a new run.</p>
+        <button type="button" class="blab-btn" data-action="apply" data-i18n="apply_button">Apply and restart</button>
+      </section>
+
+      <section class="blab-section">
+        <h2 data-i18n="panel_disturbance">Disturbances</h2>
+        <label class="blab-check"><input type="checkbox" id="blab-dispersion" checked /><span data-i18n="dispersion">Shell dispersion</span></label>
+        <label class="blab-check"><input type="checkbox" id="blab-mouse-jitter" /><span data-i18n="mouse_jitter">Mouse jitter ±1</span></label>
+        <label class="blab-check"><input type="checkbox" id="blab-interval-jitter" /><span data-i18n="interval_jitter">Command interval jitter</span></label>
+        <label class="blab-check"><input type="checkbox" id="blab-observations" checked /><span data-i18n="live_observations">Live observations</span></label>
+        <label class="blab-field"><span data-i18n="input_delay">Input delay</span>
+          <select id="blab-delay">
+            <option value="0">0 ms</option>
+            <option value="0.05">50 ms</option>
+            <option value="0.1" selected>100 ms</option>
+            <option value="0.2">200 ms</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="blab-section" id="blab-drive">
+        <h2 data-i18n="panel_drive">Ship 2 driving</h2>
+        <p class="blab-hint" data-i18n="drive_note">Drives the target only; it never aims or fires the guns.</p>
+        <div class="blab-segmented" role="radiogroup" data-group="drive" data-i18n-aria="panel_drive">
+          <button type="button" role="radio" data-drive="ai" data-i18n="drive_ai">Maneuver AI</button>
+          <button type="button" role="radio" data-drive="manual" data-i18n="drive_manual">Manual</button>
+        </div>
+        <div class="blab-manual" id="blab-manual" hidden>
+          <label class="blab-field blab-range"><span data-i18n="throttle">Throttle</span>
+            <input type="range" id="blab-throttle" min="0" max="100" step="1" value="60" />
+            <output id="blab-throttle-out" for="blab-throttle">60%</output>
+          </label>
+          <label class="blab-field blab-range"><span data-i18n="rudder">Rudder</span>
+            <input type="range" id="blab-rudder" class="blab-rudder" min="-1" max="1" step="0.05" value="0" />
+            <output id="blab-rudder-out" for="blab-rudder">0.00</output>
+          </label>
+          <div class="blab-row">
+            <button type="button" class="blab-btn" data-rudder="1" data-i18n="hard_left">Hard left</button>
+            <button type="button" class="blab-btn" data-rudder="0" data-i18n="midships">Midships</button>
+            <button type="button" class="blab-btn" data-rudder="-1" data-i18n="hard_right">Hard right</button>
+          </div>
+        </div>
+        <p class="blab-hint" data-i18n="drive_keys">Keys on the map: M switch · W/S throttle · A/D rudder</p>
+      </section>
+
+      <section class="blab-section" id="blab-gun">
+        <h2 data-i18n="panel_gun">Ship 1 gun</h2>
+        <div class="blab-mode-row"><span data-i18n="aim_label">Aim</span>
+          <div class="blab-segmented" role="radiogroup" data-group="aim" data-i18n-aria="aim_label">
+            <button type="button" role="radio" data-aim="automatic" data-i18n="aiming.automatic">Automatic</button>
+            <button type="button" role="radio" data-aim="manual" data-i18n="aiming.manual">Manual</button>
+          </div>
+        </div>
+        <div class="blab-mode-row"><span data-i18n="fire_label">Fire</span>
+          <div class="blab-segmented" role="radiogroup" data-group="firing" data-i18n-aria="fire_label">
+            <button type="button" role="radio" data-firing="automatic" data-i18n="firing.automatic">Automatic</button>
+            <button type="button" role="radio" data-firing="manual" data-i18n="firing.manual">Manual</button>
+          </div>
+        </div>
+        <button type="button" class="blab-fire" id="blab-fire" data-action="fire" data-i18n="fire_button">Fire</button>
+        <p class="blab-hint" data-i18n="fire_hint">Or Enter in the telescope · one press, one salvo</p>
+        <p class="blab-fire-status" id="blab-fire-status" role="status" aria-live="polite"></p>
+        <label class="blab-field blab-range"><span data-i18n="sensitivity">Aim sensitivity</span>
+          <input type="range" id="blab-sensitivity" min="0.25" max="3" step="0.05" value="1" />
+          <output id="blab-sensitivity-out" for="blab-sensitivity">×1.00</output>
+        </label>
+        <label class="blab-field blab-range"><span data-i18n="scope_zoom">Scope zoom</span>
+          <input type="range" id="blab-zoom" min="1" max="8" step="0.1" value="1" />
+        </label>
+      </section>
+
+      <section class="blab-section" id="blab-layers">
+        <h2 data-i18n="panel_display">Display</h2>
+        <label class="blab-check"><input type="checkbox" id="blab-layer-prediction" checked /><span data-i18n="layer_prediction">Fire-control prediction</span></label>
+        <label class="blab-check"><input type="checkbox" id="blab-layer-preview" checked /><span data-i18n="layer_preview">Conditional preview</span></label>
+        <label class="blab-check"><input type="checkbox" id="blab-layer-side" /><span data-i18n="layer_side">Side trajectory panel</span></label>
+      </section>
+    </aside>
+
+    <section class="blab-stage" id="blab-stage" data-i18n-aria="nav_stage" aria-label="Sea">
+      <div class="blab-stage-toolbar">
+        <div class="blab-segmented" id="blab-view-toggle" role="radiogroup" data-group="view" data-i18n-aria="view_group">
+          <button type="button" role="radio" data-view="map" data-i18n="view_map">Sea map</button>
+          <button type="button" role="radio" data-view="scope" data-i18n="view_scope">Telescope</button>
+        </div>
+        <div class="blab-map-tools" id="blab-map-tools">
+          <button type="button" class="blab-btn" data-map="target" data-i18n="focus_target">Focus target</button>
+          <button type="button" class="blab-btn" data-map="aim" data-i18n="focus_aim">Focus aim</button>
+          <button type="button" class="blab-btn" data-map="both" data-i18n="both_ships">Both ships</button>
+          <button type="button" class="blab-btn" data-map="overview" data-i18n="overview">Overview</button>
+          <button type="button" class="blab-btn blab-btn-icon" data-map="zoom-out" data-i18n-aria="zoom_out" aria-label="Zoom out">−</button>
+          <button type="button" class="blab-btn blab-btn-icon" data-map="zoom-in" data-i18n-aria="zoom_in" aria-label="Zoom in">+</button>
+          <label class="blab-check"><input type="checkbox" id="blab-follow" checked /><span data-i18n="follow">Follow target</span></label>
+        </div>
+        <span class="blab-chip" id="blab-status" role="status" data-state="idle">Not started</span>
+      </div>
+      <div class="blab-stage-view">
+        <canvas id="blab-map" class="blab-canvas" tabindex="0" data-i18n-aria="map_aria" aria-label="Sea map"></canvas>
+        <canvas id="blab-scope" class="blab-canvas blab-scope" tabindex="0" hidden data-i18n-aria="scope_aria" aria-label="Telescope"></canvas>
+        <div class="blab-minimap"><canvas id="blab-minimap" data-i18n-aria="minimap_aria" aria-label="Overview map"></canvas></div>
+        <p class="blab-stage-badge" id="blab-stage-badge" hidden></p>
+        <div class="blab-empty" id="blab-empty">
+          <h2 data-i18n="empty_title">No run yet</h2>
+          <p data-i18n="empty_body">Press Run. Python prepares in the background on first use; the page stays usable meanwhile.</p>
+        </div>
+      </div>
+      <div class="blab-scope-panel" id="blab-scope-panel" hidden>
+        <dl class="blab-readout blab-readout-wide" id="blab-scope-readout"></dl>
+        <p class="blab-scope-note" id="blab-scope-note" role="status" aria-live="polite"></p>
+        <p class="blab-hint" data-i18n="scope_hint">Drag with mouse or finger to aim · Arrows: fine aim · Wheel: zoom · Enter: fire · Space: pause</p>
+      </div>
+      <ul class="blab-legend" id="blab-legend" data-i18n-aria="legend_aria" aria-label="Legend"></ul>
+      <div class="blab-side" id="blab-side" hidden><div id="blab-side-chart"></div></div>
+    </section>
+
+    <div class="blab-resize" id="blab-resize" role="separator" aria-orientation="vertical" tabindex="0" aria-valuemin="300" aria-valuemax="640" aria-valuenow="380" data-i18n-aria="resize_aria" aria-label="Resize diagnostics panel"></div>
+
+    <aside class="blab-panel blab-diagnostics" id="blab-diagnostics" data-i18n-aria="diagnostics_aria" aria-label="Diagnostics">
+      <div class="blab-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-ballistics" aria-controls="panel-ballistics" data-tab="ballistics" data-i18n="tab.ballistics">Ballistics</button>
+        <button type="button" role="tab" id="tab-prediction" aria-controls="panel-prediction" data-tab="prediction" data-i18n="tab.prediction">Prediction &amp; intercept</button>
+        <button type="button" role="tab" id="tab-loop" aria-controls="panel-loop" data-tab="loop" data-i18n="tab.loop">Closed loop</button>
+        <button type="button" role="tab" id="tab-hits" aria-controls="panel-hits" data-tab="hits" data-i18n="tab.hits">Dispersion &amp; hits</button>
+      </div>
+      <section class="blab-tabpanel" role="tabpanel" id="panel-ballistics" aria-labelledby="tab-ballistics" data-tabpanel="ballistics">
+        <div class="blab-chart-slot" id="blab-chart-ballistics"></div>
+        <dl class="blab-readout" data-readout="ballistics"></dl>
+      </section>
+      <section class="blab-tabpanel" role="tabpanel" id="panel-prediction" aria-labelledby="tab-prediction" data-tabpanel="prediction" hidden>
+        <div class="blab-chart-slot" id="blab-chart-prediction"></div>
+        <div class="blab-chart-slot" id="blab-chart-root"></div>
+        <dl class="blab-readout" data-readout="prediction"></dl>
+      </section>
+      <section class="blab-tabpanel" role="tabpanel" id="panel-loop" aria-labelledby="tab-loop" data-tabpanel="loop" hidden>
+        <div class="blab-chart-slot" id="blab-chart-loop"></div>
+        <dl class="blab-readout" data-readout="loop"></dl>
+        <div class="blab-table-wrap">
+          <table class="blab-table" id="blab-acks">
+            <caption data-i18n="ack_table">Acknowledged corrections</caption>
+            <thead><tr><th data-i18n="ack_input">Input</th><th data-i18n="ack_time">t (s)</th><th data-i18n="ack_before">Before (m)</th><th data-i18n="ack_after">After (m)</th><th data-i18n="ack_delay">Delay (s)</th><th data-i18n="ack_mode">Method</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="blab-tabpanel" role="tabpanel" id="panel-hits" aria-labelledby="tab-hits" data-tabpanel="hits" hidden>
+        <dl class="blab-readout" data-readout="hits"></dl>
+        <div class="blab-chart-slot" id="blab-chart-hits"></div>
+        <p class="blab-gap" id="blab-ellipse-status"></p>
+        <div class="blab-table-wrap">
+          <table class="blab-table" id="blab-salvos">
+            <caption data-i18n="salvo_table">Salvos</caption>
+            <thead><tr><th data-i18n="salvo_id">Salvo</th><th data-i18n="salvo_fired">Fired</th><th data-i18n="salvo_settled">Settled</th><th data-i18n="salvo_hits">Hits</th><th data-i18n="salvo_expected">Expected E</th><th data-i18n="salvo_ratio">H/E</th><th data-i18n="salvo_status">Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="blab-transport" id="blab-transport">
+    <div class="blab-transport-buttons">
+      <button type="button" class="blab-btn blab-btn-primary" data-action="run" aria-pressed="false" data-i18n="run_button">Run</button>
+      <button type="button" class="blab-btn" data-action="reset" data-i18n="reset_button">Reset</button>
+      <button type="button" class="blab-btn" data-action="export" data-i18n="export_button">Export</button>
+      <button type="button" class="blab-btn" data-action="cancel" data-i18n="cancel_button" hidden>Cancel</button>
+    </div>
+    <label class="blab-speed"><span data-i18n="speed">Speed</span>
+      <input type="range" id="blab-speed" data-field="speed" min="1" max="10" step="0.1" value="1" />
+      <output id="blab-speed-out" for="blab-speed">1.0×</output>
+    </label>
+    <div class="blab-timeline">
+      <input type="range" id="blab-timeline" min="0" max="1" step="any" value="0" disabled data-i18n-aria="timeline_aria" aria-label="Shared time cursor" />
+      <span class="blab-time" id="blab-time">t = —</span>
+      <button type="button" class="blab-btn" data-action="live" data-i18n="live_button" hidden>Live</button>
+    </div>
+    <div class="blab-teach" id="blab-teach" hidden>
+      <div class="blab-teach-meter"><span></span></div>
+      <p class="blab-teach-label" id="blab-teach-label"></p>
+    </div>
+    <p class="blab-status-text" id="blab-status-text" role="status" aria-live="polite"></p>
+  </footer>
+
+  <div class="blab-error" id="blab-error" role="alert" hidden>
+    <h2 data-i18n="error_title">Something went wrong</h2>
+    <p id="blab-error-message"></p>
+    <details id="blab-error-details" hidden><summary data-i18n="error_details">Details</summary><pre></pre></details>
+    <div class="blab-row">
+      <button type="button" class="blab-btn blab-btn-primary" data-action="reload-python" data-i18n="reload_python" hidden>Reload Python</button>
+      <button type="button" class="blab-btn" data-action="error-close" data-i18n="error_close">Dismiss</button>
+    </div>
+  </div>
+
+  <div class="blab-detail" id="blab-detail" role="dialog" aria-modal="false" aria-labelledby="blab-detail-title" hidden>
+    <header><h3 id="blab-detail-title"></h3><button type="button" class="blab-btn" data-action="detail-close" data-i18n="detail_close">Close</button></header>
+    <dl class="blab-readout"></dl>
+  </div>
+
+  <dialog class="blab-dialog blab-sources" id="blab-sources" aria-labelledby="blab-sources-title">
+    <header class="blab-dialog-head"><h2 id="blab-sources-title" data-i18n="sources_button">Design, validation &amp; sources</h2><button type="button" class="blab-btn" data-action="sources-close" data-i18n="detail_close">Close</button></header>
+    <div class="blab-dialog-body" id="blab-sources-body"></div>
+  </dialog>
+
+  <p class="blab-boot-error" id="blab-boot-error" role="alert" hidden>The lab could not start / 实验室未能启动：<span></span></p>
+  <noscript><p class="blab-boot-error">This laboratory needs JavaScript. / 本实验室需要启用 JavaScript。</p></noscript>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
