@@ -28,3 +28,10 @@ body .site-header nav .cv-menu.cv-link{position:relative;display:block;padding:0
 .cv-menu-links a:hover{background:#263142}
 .cv-menu summary:focus-visible,.cv-menu-links a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:600px){.cv-menu summary{padding:10px 14px}}
+
+/* The report shortcut shares the existing CV menu pattern. */
+.report-menu .cv-menu-links{width:min(280px,calc(100vw - 32px));max-height:calc(100svh - 128px);overflow:auto}
+.site-header nav .report-menu .cv-menu-links a{white-space:normal;line-height:1.5}
+@media(max-width:600px){
+ body .site-header nav,body:is(.photo-mode,.transition-mode) .site-header nav{max-width:calc(100% - 40px);flex-wrap:wrap;justify-content:flex-end;gap:4px 6px}
+}
