@@ -54,14 +54,16 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function nbodyReports(lang){
  const zh=lang==='zh';
  const editions={
-  en:{name:'English',lang:'en',report:'Main report',appendix:'Extended experimental appendix',pages:[26,52],unit:'pages'},
-  zh:{name:'中文',lang:'zh-CN',report:'正文',appendix:'扩展实验附录',pages:[23,48],unit:'页'}
+  en:{name:zh?'英文':'English',lang:'en',report:zh?'英文研究稿':'Research manuscript',file:'Report1_Research_Draft_English.pdf',pages:6},
+  zh:{name:zh?'中文':'Chinese',lang:'zh-CN',report:zh?'中文研究稿':'Chinese research manuscript',file:'Report1_Research_Draft_Chinese.pdf',pages:7}
  };
+ const pdfLink=(file,label,pages)=>`<li><a href="/reports/et/${file}?v=20261214" target="_blank" rel="noopener noreferrer" type="application/pdf"><span>${label} · PDF</span><small>${pages} ${zh?'页':'pages'}</small></a></li>`;
  const groups=(zh?['zh','en']:['en','zh']).map(code=>{
   const edition=editions[code];
-  return `<section class="nbody-report-edition" lang="${edition.lang}" aria-labelledby="nbody-report-${code}"><h4 id="nbody-report-${code}">${edition.name}</h4><ul class="nbody-report-links">${['report','appendix'].map((kind,index)=>`<li><a href="/reports/et/nbody-work-scale-${kind}-${code}-2026-11-13.pdf" target="_blank" rel="noopener noreferrer"><span>${edition[kind]} · PDF</span><small>${edition.pages[index]} ${edition.unit}</small></a></li>`).join('')}</ul></section>`;
+  return `<section class="nbody-report-edition" lang="${edition.lang}" aria-labelledby="nbody-report-${code}"><h4 id="nbody-report-${code}">${edition.name}</h4><ul class="nbody-report-links">${pdfLink(edition.file,edition.report,edition.pages)}</ul></section>`;
  }).join('');
- return `<article class="profile-story nbody-reports" aria-labelledby="profile-story-title"><h3 id="profile-story-title">${zh?'研究报告与实验附录':'Research report & experimental appendix'}</h3><p>${zh?'少体近遇的做功规模控制与单步能量误差区间控制':'Work Scale and Step Energy Error Band Control for Few-Body Encounters'}</p><p class="nbody-report-version">${zh?'研究稿 · 2026-11-13 · PDF 在新标签页打开':'Research manuscript · 13 Nov 2026 · PDFs open in a new tab'}</p>${groups}</article>`;
+ const supplements=`<section class="nbody-report-edition" aria-labelledby="nbody-report-support"><h4 id="nbody-report-support">${zh?'补充材料与数据':'Supplement & data'}</h4><ul class="nbody-report-links">${pdfLink('Report1_Scientific_Supplement.pdf',zh?'科学补充材料（英文）':'Scientific Supplement (English)',5)}<li><a href="/reports/et/Report1_Comparison_Data.csv?v=20261212" download type="text/csv"><span>${zh?'比较数据附录':'Comparison data appendix'} · CSV</span><small>${zh?'32 行 · 14 列':'32 rows · 14 columns'}</small></a></li></ul></section>`;
+ return `<article class="profile-story nbody-reports" aria-labelledby="profile-story-title"><h3 id="profile-story-title">${zh?'研究报告、补充材料与数据':'Research report, supplement & data'}</h3><p>${zh?'少体引力近遇中的能量误差区间控制与高阶 Taylor 积分':'Energy-band control with high-order Taylor integration for few-body gravitational encounters'}</p><p class="nbody-report-version">${zh?'研究稿与科学补充材料 · 2026-12-14；CSV 数据 · 2026-12-12。PDF 在新标签页打开。':'Research draft & scientific supplement · 14 Dec 2026; CSV data · 12 Dec 2026. PDFs open in a new tab.'}</p>${groups}${supplements}</article>`;
 }
 export function profileDetail(kind,lang='en'){
  if(kind==='nbody-reports')return nbodyReports(lang);
