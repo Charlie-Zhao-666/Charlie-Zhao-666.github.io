@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1100" viewBox="0 0 820 1100" role="img" aria-labelledby="title"><title id="title">EEB + Taylor45 控制流程</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9eafc2"/></marker></defs>
+<rect width="820" height="1100" rx="14" fill="#0c131d"/>
+<path d="M300 122V150" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M300 230V270" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M300 342V380" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M300 452V490" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M430 550H515V486H550" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M430 550H515V630H550" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M770 486H790V790H770" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M770 630H790V790H770" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M660 835V870H810V255H300V270" fill="none" stroke="#8cbedf" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M300 610V628" fill="none" stroke="#9eafc2" stroke-width="1.7"/>
+<path d="M300 692V720" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M300 792V840" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M300 960V1020" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M190 900H35V86H120" fill="none" stroke="#9eafc2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="120" y="50" width="360" height="72" rx="11" fill="#121c28" stroke="#62758b" stroke-width="1.4"/>
+<text x="300.0" y="86.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#edf1f6"><tspan x="300.0" dy="0">当前已接受的状态与时间</tspan></text>
+<rect x="120" y="150" width="360" height="80" rx="11" fill="#332b1c" stroke="#e6bd76" stroke-width="1.4"/>
+<text x="300.0" y="177.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#edf1f6"><tspan x="300.0" dy="0">计算 Taylor45 展开系数</tspan><tspan x="300.0" dy="25">同一起点只计算一次</tspan></text>
+<rect x="120" y="270" width="360" height="72" rx="11" fill="#121c28" stroke="#62758b" stroke-width="1.4"/>
+<text x="300.0" y="306.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#edf1f6"><tspan x="300.0" dy="0">用试探步长 h 求候选状态</tspan></text>
+<rect x="120" y="380" width="360" height="72" rx="11" fill="#121c28" stroke="#62758b" stroke-width="1.4"/>
+<text x="300.0" y="403.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#edf1f6"><tspan x="300.0" dy="0">测量本步能量变化</tspan><tspan x="300.0" dy="25">ε = abs(E候选 − E起点)</tspan></text>
+<path d="M300 490L430 550L300 610L170 550Z" fill="#17212e" stroke="#8a9bae" stroke-width="1.4"/>
+<text x="300" y="537.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#edf1f6"><tspan x="300" dy="0">与目标区间</tspan><tspan x="300" dy="25">[L, U] 比较</tspan></text>
+<rect x="550" y="445" width="220" height="82" rx="11" fill="#172c3c" stroke="#8cbedf" stroke-width="1.4"/>
+<text x="660.0" y="473.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="17" fill="#edf1f6"><tspan x="660.0" dy="0">高于上界 U</tspan><tspan x="660.0" dy="25">缩小步长</tspan></text>
+<rect x="550" y="580" width="220" height="100" rx="11" fill="#172c3c" stroke="#8cbedf" stroke-width="1.4"/>
+<text x="660.0" y="617.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="16" fill="#edf1f6"><tspan x="660.0" dy="0">低于下界 L，且不是末步</tspan><tspan x="660.0" dy="25">放大步长</tspan></text>
+<rect x="550" y="745" width="220" height="90" rx="11" fill="#172c3c" stroke="#8cbedf" stroke-width="1.4"/>
+<text x="660.0" y="777.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="17" fill="#edf1f6"><tspan x="660.0" dy="0">保持起点不变</tspan><tspan x="660.0" dy="25">复用 Taylor 系数</tspan></text>
+<text x="300" y="648.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="16" fill="#edf1f6"><tspan x="300" dy="0">落在区间内，或裁剪末步</tspan><tspan x="300" dy="24">低于下界</tspan></text>
+<rect x="120" y="720" width="360" height="72" rx="11" fill="#19342d" stroke="#91c6ad" stroke-width="1.4"/>
+<text x="300.0" y="743.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#edf1f6"><tspan x="300.0" dy="0">接受候选状态</tspan><tspan x="300.0" dy="25">推进物理时间</tspan></text>
+<path d="M300 840L410 900L300 960L190 900Z" fill="#17212e" stroke="#8a9bae" stroke-width="1.4"/>
+<text x="300" y="900.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#edf1f6"><tspan x="300" dy="0">达到总模拟时长？</tspan></text>
+<rect x="175" y="1020" width="250" height="56" rx="11" fill="#19342d" stroke="#91c6ad" stroke-width="1.4"/>
+<text x="300.0" y="1048.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#edf1f6"><tspan x="300.0" dy="0">完成积分</tspan></text>
+<text x="62" y="881.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="16" fill="#edf1f6"><tspan x="62" dy="0">否</tspan></text>
+<text x="320" y="990.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="16" fill="#edf1f6"><tspan x="320" dy="0">是</tspan></text>
+</svg>

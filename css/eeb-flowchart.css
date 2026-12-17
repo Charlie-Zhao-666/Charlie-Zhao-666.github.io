@@ -1,0 +1,5 @@
+.eeb-flowchart{margin:28px 0;padding:0;max-width:100%}
+.eeb-flowchart h4{margin:0 0 14px;color:#e6bd76;font-size:18px;line-height:1.5;font-weight:500}
+.eeb-flowchart picture,.eeb-flowchart img{display:block;width:100%;max-width:100%;height:auto}
+.eeb-flowchart figcaption{margin:12px 0 0;color:#b8c4d3;font-size:13px;line-height:1.7}
+@media(max-width:800px){.eeb-flowchart{margin:24px 0}.eeb-flowchart h4{font-size:16px}.eeb-flowchart picture{max-width:360px;margin:auto}}

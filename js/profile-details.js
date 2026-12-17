@@ -1,3 +1,4 @@
+import {eebFlowchart} from './eeb-flowchart.js?v=20261217';
 const stories={
  origin:{
   title:['How my interest began','兴趣如何开始'],
@@ -68,5 +69,5 @@ function nbodyReports(lang){
 export function profileDetail(kind,lang='en'){
  if(kind==='nbody-reports')return nbodyReports(lang);
  const d=stories[kind];if(!d)return null;
- return `<article class="profile-story" aria-labelledby="profile-story-title"><h3 id="profile-story-title">${escape(d.title[lang==='zh'?1:0])}</h3>${d[lang].map((p,i)=>`<p>${d.emphasis?.includes(i)?'<strong>':''}${escape(p)}${d.emphasis?.includes(i)?'</strong>':''}</p>`).join('')}</article>`;
+ return `<article class="profile-story" data-profile-kind="${escape(kind)}" aria-labelledby="profile-story-title"><h3 id="profile-story-title">${escape(d.title[lang==='zh'?1:0])}</h3>${d[lang].map((p,i)=>`<p>${d.emphasis?.includes(i)?'<strong>':''}${escape(p)}${d.emphasis?.includes(i)?'</strong>':''}</p>${kind==='nbody-study'&&i===1?eebFlowchart(lang):''}`).join('')}</article>`;
 }
