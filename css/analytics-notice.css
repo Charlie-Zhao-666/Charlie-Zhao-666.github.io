@@ -1,0 +1,2 @@
+.site-privacy{position:fixed;right:22px;bottom:8px;z-index:35;padding:8px 4px;font:11px/1.5 Manrope,'Microsoft YaHei',sans-serif;color:#adb8c9;text-decoration:none;min-height:32px}.site-privacy:hover{color:#efc080}.site-privacy:focus-visible{outline:2px solid #93c9f6;outline-offset:3px}
+@media(max-width:600px){.site-privacy{right:18px;bottom:5px;font-size:10px}}

@@ -261,6 +261,13 @@ $('#simulationSpeed').addEventListener('input',updatePlaybackSpeed);updatePlayba
 initPhotoLayout();cameraControls=initCameraControls({getScene:()=>scene,getLanguage:()=>lang,getEnabled:()=>mode==='simulation'});prepare();requestAnimationFrame(loop);
 window.__siteDebug={get mode(){return mode;},get state(){return state;},get orbitCount(){return orbits.length;},get homeSystem(){return homeSystem;},get introProgress(){return intro?.progress;},get scene(){return scene;},get snap(){return snap;},get simulationSpeed(){return simulationSpeed;},enterJourney,openLab,selectBody};
 
+// Reuse the original visibility tracker; GitHub collection uses its public ingest endpoint.
+if(!leavingForLab){
+ import('./analytics.js?v=20261217github').then(({initAnalytics,getAnalyticsPage})=>{
+  if(!leavingForLab)siteAnalytics=initAnalytics({getPage:()=>getAnalyticsPage({mode,chapterIndex:lastChapter,chapters,orbits})});
+ }).catch(()=>{});
+}
+
 // Compact header document menus: close siblings, clicked downloads and outside clicks.
 document.addEventListener('click',e=>{for(const menu of document.querySelectorAll('.cv-menu'))if(!menu.contains(e.target)||e.target.closest('.cv-menu a'))menu.removeAttribute('open');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of document.querySelectorAll('.cv-menu'))menu.removeAttribute('open');});
