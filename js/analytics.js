@@ -111,6 +111,7 @@ function createTracker(win, getPage, endpoint) {
     try {
       const state = win.history.state;
       if (state !== null && (typeof state !== 'object' || Array.isArray(state))) return;
+      if (value && state?.[visitStateKey]?.visitorId === value.visitorId && state?.[visitStateKey]?.visitId === value.visitId) return;
       const next = {...state};
       if (value) next[visitStateKey] = value;
       else delete next[visitStateKey];

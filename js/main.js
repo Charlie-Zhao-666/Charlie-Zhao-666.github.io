@@ -263,7 +263,7 @@ window.__siteDebug={get mode(){return mode;},get state(){return state;},get orbi
 
 // Reuse the original visibility tracker; GitHub collection uses its public ingest endpoint.
 if(!leavingForLab){
- import('./analytics.js?v=20261217github').then(({initAnalytics,getAnalyticsPage})=>{
+ import('./analytics.js?v=20261217githubnav').then(({initAnalytics,getAnalyticsPage})=>{
   if(!leavingForLab)siteAnalytics=initAnalytics({getPage:()=>getAnalyticsPage({mode,chapterIndex:lastChapter,chapters,orbits})});
  }).catch(()=>{});
 }
