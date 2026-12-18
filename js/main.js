@@ -1,6 +1,6 @@
 import {WINDOWS_PORTABLE_URL,desktopDownloadText} from '../nbody-lab/js/desktop-release.js';
 import {naocReading} from './naoc-reading.js?v=20261115reading';
-import {profileDetail} from './profile-details.js?v=20261217eebflow';
+import {profileDetail} from './profile-details.js?v=20261218reports';
 import {albumCover,researchCover,watchResearchCovers,createMediaLibrary} from './media-library.js?v=20261115research';
 import {mountPhotoAtmosphere} from './photo-atmosphere.js?v=20261111mass';
 import {momentumReadout} from './home-momentum.js';
